@@ -27,6 +27,7 @@
   .ctl-hist .legend{border-top:0}
   .app .ctl th{padding:16px 6px}
   .app .ctl td{padding:8px 4px;height:64px}
+  .app .ctl td:first-child{padding:12px 14px 12px 22px}
   .app .ctl td+td,.app .ctl th+th{border-left:1px solid var(--line)}
   .app .ctl td:first-child,.app .ctl th:first-child{border-right:1px solid var(--line-2)}
   .app .ctl tr:hover td{background:#fff}
@@ -298,6 +299,8 @@ function erroBanco(e) {
 
 // ---------------- regras de aplicação e prazo ----------------
 const regimeDe = (e) => e.regime || "simples";
+const ATIVIDADES = [["servico", "Serviço"], ["comercio", "Comércio"], ["ambos", "Serviço e comércio"]];
+const temAtividade = (e, f) => !f || e.atividade === f || (e.atividade === "ambos" && f !== "ambos");
 const REGIMES = [["simples", "Simples Nacional"], ["presumido", "Lucro Presumido"], ["real", "Lucro Real"], ["mei", "MEI"]];
 function valePara(e, vale) {
   const r = regimeDe(e);
@@ -349,7 +352,7 @@ function desenhar() {
 function telaMes() {
   const comp = new Date(mesSel.getFullYear(), mesSel.getMonth() - 1, 1);
   const todas = ativas();
-  const emp = todas.filter(e => !S.regime || regimeDe(e) === S.regime);
+  const emp = todas.filter(e => (!S.regime || regimeDe(e) === S.regime) && temAtividade(e, S.ativ));
   const st = { tot: 0, ok: 0, lt: 0, sn: 0, honAb: 0 };
   const quadros = SETORES.map(s => quadroSetor(s, emp, st)).join("");
   const p = st.tot ? Math.round(st.ok / st.tot * 100) : 0;
@@ -371,9 +374,10 @@ function telaMes() {
   <div class="ctl-bar">
     <div class="seg">${[["todas","Todas"],["pendentes","Pendentes"],["atrasadas","Atrasadas"],["func","Com funcionários"]].map(([k,t]) => `<button data-filtro="${k}" class="${S.filtro === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <div class="seg">${[["", "Todos os regimes"], ...REGIMES.map(([v, n]) => [v, n.replace("Nacional", "").trim()])].map(([k, t]) => `<button data-regime="${k}" class="${(S.regime || "") === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="seg">${[["", "Todas as atividades"], ...ATIVIDADES].map(([k, t]) => `<button data-ativ="${k}" class="${(S.ativ || "") === k ? "on" : ""}">${t}</button>`).join("")}</div>
     <span class="ctl-dica">Clique na célula para marcar ou desmarcar.</span>
   </div>
-  ${emp.length ? quadros : `<div class="panel ctl-setor"><div class="vazio">Nenhuma empresa ativa com esse regime.</div></div>`}
+  ${emp.length ? quadros : `<div class="panel ctl-setor"><div class="vazio">Nenhuma empresa ativa com esse filtro.</div></div>`}
   <div class="panel ctl-hist">
     <div class="legend"><span><i class="ck on" style="vertical-align:-4px;margin-right:5px">${ic("i-check")}</i>feito (data e quem marcou)</span><span><i class="ck" style="vertical-align:-4px;margin-right:5px"></i>a fazer</span><span><i class="ck late" style="vertical-align:-4px;margin-right:5px"></i>atrasado</span><span>— não se aplica</span><span style="margin-left:auto"><button class="btn btn-line btn-sm" data-hist>${S.hist ? "Fechar histórico" : "Histórico do mês"}</button></span></div>
     ${S.hist ? blocoHistorico(emp) : ""}
@@ -412,7 +416,7 @@ function quadroSetor(s, emp, st) {
     });
     const cls = (S.filtro === "pendentes" && !temPend) || (S.filtro === "atrasadas" && !temLate) || (S.filtro === "func" && !e.funcionarios) ? "oculta" : "";
     if (!cls) visiveis++;
-    linhas += `<tr class="${cls}"><td><button class="lnk" data-ficha="${e.id}"><b>${esc(e.nome)}</b></button><small>${esc(resumoEmp(e))}</small></td>${tds}</tr>`;
+    linhas += `<tr class="${cls}"><td><button class="lnk" data-ficha="${e.id}"><b>${esc(e.nome)}</b></button><small>${esc(resumoEmp(e, true))}</small></td>${tds}</tr>`;
   });
   if (!visiveis) return "";
   const cab = `<tr><th>Empresa</th>${cols.map(o => {
@@ -429,13 +433,14 @@ function situacaoCab(o) {
   if (mesSel < ref) return true;
   return mesSel.getTime() === ref.getTime() && hoje.getDate() > prazoDe({}, o);
 }
-function resumoEmp(e) {
+function resumoEmp(e, curto) {
   const p = [];
   p.push({ simples: "Simples", presumido: "Presumido", real: "Real", mei: "MEI" }[regimeDe(e)]);
+  if (e.atividade) p.push((ATIVIDADES.find(([v]) => v === e.atividade) || [0, ""])[1].toLowerCase());
   p.push(e.funcionarios ? "com funcionários" : "só pró-labore");
-  if (e.ie) p.push("contribuinte ICMS");
+  if (e.ie && !curto) p.push("contribuinte ICMS");
   if (e.fatorR) p.push("Fator R");
-  if (!e.email) p.push("sem acesso ao site");
+  if (!e.email && !curto) p.push("sem acesso ao site");
   return p.join(" · ");
 }
 function listaAtencao(emp) {
@@ -485,6 +490,8 @@ function telaFicha() {
       <div class="field full"><label>Pasta interna da empresa no Drive</label><input name="pastaInterna" value="${esc(e.pastaInternaId ? "https://drive.google.com/drive/folders/" + e.pastaInternaId : "")}" placeholder="Cole o link da pasta da empresa em 01 - CLIENTES › 02 - PESSOA JURÍDICA"><small>A cada 30 minutos o sistema copia daqui para a pasta pública o que é do cliente. As guias só saem depois de marcar "Guias enviadas".</small></div>
       <div class="field full"><label>Regime tributário</label>
         <div class="chips">${REGIMES.map(([v, n]) => `<label><input type="radio" name="regime" value="${v}" ${regimeDe(e) === v ? "checked" : ""}> ${n}</label>`).join("")}</div></div>
+      <div class="field full"><label>Atividade</label>
+        <div class="chips">${ATIVIDADES.map(([v, n]) => `<label><input type="radio" name="atividade" value="${v}" ${e.atividade === v ? "checked" : ""}> ${n}</label>`).join("")}</div></div>
       <div class="field full"><label>Características</label>
         <div class="chips">
           <label><input type="checkbox" name="ie" ${e.ie ? "checked" : ""}> Contribuinte do ICMS (inscrição estadual)</label>
@@ -651,6 +658,7 @@ function ligar() {
     });
   }
   document.querySelectorAll("[data-hist]").forEach(b => b.onclick = () => { S.hist = !S.hist; desenhar(); });
+  document.querySelectorAll("[data-ativ]").forEach(b => b.onclick = () => { S.ativ = b.dataset.ativ; desenhar(); });
   document.querySelectorAll("[data-regime]").forEach(b => b.onclick = () => { S.regime = b.dataset.regime; desenhar(); });
   document.querySelectorAll("[data-filtro]").forEach(b => b.onclick = () => { S.filtro = b.dataset.filtro; desenhar(); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { S.aba = b.dataset.ir; desenhar(); });
@@ -728,6 +736,7 @@ async function salvarEmpresa(ev) {
     pastaInternaId,
     funcionarios: !!f.get("funcionarios"),
     regime: String(f.get("regime") || "simples"),
+    atividade: String(f.get("atividade") || ""),
     ie: !!f.get("ie"),
     fatorR: !!f.get("fatorR"),
     ativa: !!f.get("ativa"),

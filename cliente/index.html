@@ -69,6 +69,9 @@
   .mp-btn .dd-seta{fill:none;stroke:currentColor;stroke-width:2}
   .mp-btn.sm{width:auto;gap:10px;padding:7px 14px;border-radius:999px;font-size:.86rem;font-weight:600}
   .sel-wrap{position:relative}
+  /* Enviar: tipo e mês abrem por cima, sem empurrar a tela */
+  .field:has(#e-tipo-btn),.mp{position:relative}
+  #e-tipo-pop,#e-mes-pop{position:absolute;left:0;top:100%;z-index:30;width:100%;min-width:260px;box-sizing:border-box}
   .rs-wrap{flex:none;margin-left:auto}
   .rs-pop{position:absolute;right:0;top:100%;z-index:30;width:300px;margin-top:6px}
   .pn-filtro{overflow:visible}

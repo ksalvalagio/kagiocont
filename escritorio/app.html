@@ -12,7 +12,48 @@
   .side .who button{background:none;border:0;color:var(--teal-mid);font:inherit;font-weight:700;padding:0;cursor:pointer;margin-top:6px}
   .carregando{padding:60px 0;text-align:center;color:var(--ink-dimmer)}
   .vazio{padding:28px 22px;color:var(--ink-dimmer);font-size:.92rem}
-  .chk[disabled]{cursor:wait;opacity:.6}
+  .side .logo b{color:#fff}
+  .side .logo small{color:var(--teal-mid);opacity:1;font-weight:600}
+  /* tarefas do mês: selo com data no lugar do quadradinho */
+  /* tarefas do mês: visual sóbrio, sem cores de fundo */
+  .app table.ctl.setor{min-width:900px;width:100%}
+  .app .ctl.setor th:first-child{width:250px}
+  .app .ctl.setor th:not(:first-child){white-space:normal}
+  .ctl-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+  .ctl-dica{font-size:.8rem;color:var(--ink-dim);font-weight:500}
+  .ctl-setor{margin-bottom:18px}
+  .ctl-setor .panel-h h3{font-size:1rem}
+  .ctl-hist{margin-bottom:22px}
+  .ctl-hist .legend{border-top:0}
+  .app .ctl th{padding:16px 6px}
+  .app .ctl td{padding:8px 4px;height:64px}
+  .app .ctl td+td,.app .ctl th+th{border-left:1px solid var(--line)}
+  .app .ctl td:first-child,.app .ctl th:first-child{border-right:1px solid var(--line-2)}
+  .app .ctl tr:hover td{background:#fff}
+  .app .ctl tr:hover td:first-child{background:#fff}
+  .tk{width:100%;min-height:44px;border-radius:8px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;font:inherit;color:var(--ink-dimmer);transition:background .12s}
+  .tk:hover{background:var(--paper-2)}
+  .ck{width:14px;height:14px;flex:none;border-radius:3px;border:1.5px solid var(--ink-dimmer);display:inline-grid;place-items:center;box-sizing:border-box;transition:.12s}
+  .ck svg{width:9px;height:9px;stroke-width:3;color:var(--navy)}
+  .ck.on{border-color:var(--navy)}
+  .ck.late{border-color:var(--red)}
+  .legend .ck{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink-dimmer)}
+  .legend .ck.on{border-color:var(--navy)}
+  .legend .ck.late{border-color:var(--red)}
+  .tk:hover .ck{border-color:var(--navy);box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+  .tk b{display:flex;align-items:center;gap:6px}
+  .tk.done b{font-size:.84rem;font-weight:700;color:var(--navy)}
+  .tk.done small{font-size:.7rem;font-weight:500;color:var(--ink-dimmer)}
+  .tk.late b{gap:5px}
+  .tk.late span{font-size:.7rem;font-weight:700;color:var(--red)}
+  .tk[disabled]{cursor:wait;opacity:.6}
+  .app .ctl .na{color:var(--line-2)}
+  .app .ctl td:first-child small{display:block;margin-top:3px}
+  .hist{padding:4px 22px 16px;margin:0;list-style:none;max-height:320px;overflow:auto}
+  .hist li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+  .hist li:last-child{border-bottom:0}
+  .hist time{color:var(--ink-dimmer);white-space:nowrap;min-width:110px}
+  .hist .des{color:var(--red)}
   .ctl tr.oculta{display:none}
   .lnk{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
   .lnk:hover b{color:var(--teal-deep)}
@@ -30,11 +71,21 @@
   .acoes{display:flex;gap:10px;justify-content:flex-end;padding:0 22px 22px;flex-wrap:wrap}
   .aviso{margin:0 22px 18px;padding:12px 14px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:.86rem;font-weight:600}
   .ok-msg{margin:0 22px 18px;padding:12px 14px;border-radius:12px;background:var(--green-soft);color:var(--green);font-size:.86rem;font-weight:600}
-  .ob-row{display:grid;grid-template-columns:1fr 110px 170px 40px;gap:10px;align-items:center;padding:10px 22px;border-bottom:1px solid var(--line)}
+  .ob-row{display:grid;grid-template-columns:1fr 84px 200px 250px 86px 36px;gap:10px;align-items:center;padding:10px 22px;border-bottom:1px solid var(--line)}
+  .ob-cab{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);background:var(--paper-2)}
+  .ob-grp{padding:16px 22px 8px;font-weight:800;font-size:.95rem;border-bottom:1px solid var(--line)}
+  .ob-row.off input[type=text]{color:var(--ink-dimmer)}
+  .ob-fixo{font-size:.8rem;color:var(--ink-dim)}
+  .ob-meses{grid-column:1/-1;font-size:.76rem;color:var(--ink-dim);margin-top:-4px}
+  .ob-form{overflow:visible}
+  .ddc{position:relative}
+  .ddc .mp-btn{height:40px;font-size:.86rem;padding:8px 10px}
+  .ddc .mp-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ddc-pop{position:absolute;left:0;top:100%;z-index:30;min-width:100%;width:max-content;max-width:320px}
   .ob-row input[type=text],.ob-row input[type=number]{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line-2);width:100%}
   .x{border:0;background:none;color:var(--red);font-size:1.2rem;cursor:pointer;border-radius:8px}
   .x:hover{background:var(--red-soft)}
-  @media(max-width:700px){.ob-row{grid-template-columns:1fr 80px;}.ob-row .sw{grid-column:1/2}}
+
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.88rem;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
   .toast.on{display:block}
   .btn-red{background:var(--red-soft);color:var(--red)}
@@ -103,7 +154,7 @@ import { auth, db, ehDona, ponte, PONTE_URL } from "/assets/kagio-firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { diaUtilAnterior, diaDoMes } from "/assets/dias-uteis.js";
 import { ANEXOS, FATOR_R_MIN, INSS_PRO_LABORE, aliquotaEfetiva, rotuloFaixa } from "/assets/simples.js";
-import { doc, collection, getDoc, getDocs, setDoc, updateDoc, onSnapshot, deleteField, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, collection, getDoc, getDocs, setDoc, updateDoc, onSnapshot, deleteField, arrayUnion, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -115,18 +166,64 @@ const toast = (t) => { const e = $("toast"); e.textContent = t; e.classList.add(
 const EMAIL_OK = (e) => /^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e);
 
 // Obrigações padrão (prazos de referência: a Kariny ajusta em "Obrigações e prazos").
+// Tarefas do controle do mês, por setor. Prazo = dia do mês de controle (antecipa para o dia útil anterior).
+// vale: a quem a tarefa se aplica (ver VALE). meses: só aparece nesses meses de controle. ativo:false = cadastrada, mas desligada.
+const SETORES = [{ k: "pes", nome: "Departamento Pessoal" }, { k: "fis", nome: "Fiscal" }, { k: "con", nome: "Contábil" }, { k: "adm", nome: "Administrativo" }];
+const VALE = { todas: "Todas as empresas", fun: "Quem tem funcionários", simples: "Simples Nacional (inclui MEI)", mei: "MEI", naoSimples: "Fora do Simples", presumido: "Lucro Presumido", real: "Lucro Real", ie: "Contribuinte do ICMS", ieNaoSimples: "Contribuinte do ICMS fora do Simples" };
 const OBRIG_PADRAO = [
-  { k: "docs", nome: "Documentos", dia: 5 },
-  { k: "folha", nome: "Folha", dia: 5, fun: true },
-  { k: "pro", nome: "Pró-labore", dia: 5 },
-  { k: "notas", nome: "Notas", dia: 8 },
-  { k: "das", nome: "DAS", dia: 10 },
-  { k: "dctf", nome: "DCTFWeb", dia: 10 },
-  { k: "fgts", nome: "FGTS", dia: 10, fun: true },
-  { k: "env", nome: "Guias enviadas", dia: 10 },
-  { k: "rel", nome: "Relatório", dia: 15 },
-  { k: "cont", nome: "Contábil", dia: 25 }
+  { k: "docp", setor: "pes", nome: "Documentos", dia: 5 },
+  { k: "folha", setor: "pes", nome: "Colaboradores", dia: 5, vale: "fun" },
+  { k: "pro", setor: "pes", nome: "Pró-labore", dia: 5 },
+  { k: "dctf", setor: "pes", nome: "DCTFWeb", dia: 10 },
+  { k: "fgts", setor: "pes", nome: "FGTS", dia: 10, vale: "fun" },
+  { k: "reinf", setor: "pes", nome: "EFD-Reinf", dia: 15 },
+  { k: "envp", setor: "pes", nome: "Enviado ao cliente", dia: 15 },
+  { k: "docs", setor: "fis", nome: "Documentos", dia: 5 },
+  { k: "das", setor: "fis", nome: "DAS", dia: 10, vale: "simples" },
+  { k: "icms", setor: "fis", nome: "ICMS", dia: 10, vale: "ieNaoSimples" },
+  { k: "icmsst", setor: "fis", nome: "ICMS-ST", dia: 10, vale: "ie" },
+  { k: "difal", setor: "fis", nome: "ICMS-DIFAL", dia: 10, vale: "ie" },
+  { k: "iss", setor: "fis", nome: "ISS-QN", dia: 10, vale: "naoSimples" },
+  { k: "pisc", setor: "fis", nome: "PIS/COFINS", dia: 20, vale: "naoSimples" },
+  { k: "irpj", setor: "fis", nome: "IRPJ/CSLL", dia: 31, vale: "presumido", meses: [1, 4, 7, 10] },
+  { k: "cbsibs", setor: "fis", nome: "CBS/IBS", dia: 20, ativo: false },
+  { k: "cnd", setor: "fis", nome: "CND", dia: 31 },
+  { k: "env", setor: "fis", nome: "Guias enviadas", dia: 10 },
+  { k: "docc", setor: "con", nome: "Documentos", dia: 5 },
+  { k: "intfol", setor: "con", nome: "Integração da folha", dia: 20 },
+  { k: "intfis", setor: "con", nome: "Integração do fiscal", dia: 20 },
+  { k: "cont", setor: "con", nome: "Fechamento", dia: 25 },
+  { k: "lucro", setor: "con", nome: "Lucro", dia: 25 },
+  { k: "irpjr", setor: "con", nome: "IRPJ/CSLL (Real)", dia: 31, vale: "real" },
+  { k: "rel", setor: "con", nome: "Relatório", dia: 25 },
+  { k: "envc", setor: "con", nome: "Guias enviadas", dia: 28 },
+  { k: "hong", setor: "adm", nome: "Honorário gerado", dia: 3 },
+  { k: "hone", setor: "adm", nome: "Honorário enviado", dia: 5 },
+  { k: "hon", setor: "adm", nome: "Honorário pago", hon: true }
 ];
+// Listas salvas antes de 11/2026 (sem setor): monta a lista nova mantendo os prazos que a Kariny já tinha ajustado.
+// Depois que a lista é salva em "Obrigações e prazos" (versao 3), vale o que estiver salvo.
+function ajustaObrig(lista, versao) {
+  if ((versao || 1) >= 3) return lista;
+  const antigo = Object.fromEntries(lista.map(o => [o.k, o]));
+  const diaDe = (k, padrao) => antigo[k] && Number(antigo[k].dia) ? Number(antigo[k].dia) : padrao;
+  const novo = OBRIG_PADRAO.map(o => {
+    if (o.hon) return { ...o };
+    if (["docp", "docc"].includes(o.k)) return { ...o, dia: diaDe("docs", o.dia) };
+    if (o.k === "rel") return { ...o, dia: Math.max(diaDe("rel", o.dia), diaDe("cont", 25)) };
+    return { ...o, dia: diaDe(o.k, o.dia) };
+  });
+  const conhecidas = new Set([...OBRIG_PADRAO.map(o => o.k), "notas", "gpag"]);
+  lista.filter(o => !conhecidas.has(o.k)).forEach(o => novo.push({ ...o, setor: o.setor || "adm", vale: o.vale || (o.fun ? "fun" : "todas") }));
+  return novo;
+}
+
+// ---------------- equipe ----------------
+// Quem marca uma tarefa é identificado pelo e-mail do login. Para cada pessoa nova da equipe, incluir o e-mail aqui
+// (e liberar o mesmo e-mail nas regras do Firestore).
+const EQUIPE = { "contato@kagiocont.com.br": "Kariny" };
+// marcações antigas (antes de 29/11/2026) não guardavam quem marcou; até então só o login da Kariny tinha acesso.
+const quemMarcou = (r) => (r && (r.nome || EQUIPE[String(r.por || "").toLowerCase()] || (r.por ? String(r.por).split("@")[0] : ""))) || "Kariny";
 
 // ---------------- estado ----------------
 const S = { user: null, empresas: [], obrig: OBRIG_PADRAO, controle: {}, recebidos: [], aba: "mes", filtro: "todas" };
@@ -156,6 +253,7 @@ onAuthStateChanged(auth, (u) => {
 });
 document.addEventListener("click", () => {
   const ap = document.querySelector("[data-anexo-pop]"); if (ap) ap.hidden = true;
+  document.querySelectorAll(".ddc-pop").forEach(p => p.hidden = true);
   if (MS_ABERTO) { MS_ABERTO = false; MS_ANO = null; desenhar(); }
 });
 $("btn-sair").addEventListener("click", async () => { await signOut(auth); location.replace("/escritorio/"); });
@@ -171,7 +269,7 @@ function iniciar() {
     desenhar(); sincronizarPortal();
   }, erroBanco);
   onSnapshot(doc(db, "config", "obrigacoes"), (s) => {
-    S.obrig = s.exists() && Array.isArray(s.data().lista) && s.data().lista.length ? s.data().lista : OBRIG_PADRAO;
+    S.obrig = s.exists() && Array.isArray(s.data().lista) && s.data().lista.length ? ajustaObrig(s.data().lista, s.data().versao) : OBRIG_PADRAO.map(o => ({ ...o }));
     desenhar(); sincronizarPortal();
   }, erroBanco);
   onSnapshot(query(collection(db, "recebidos"), orderBy("em", "desc"), limit(60)), (q) => {
@@ -199,9 +297,26 @@ function erroBanco(e) {
 }
 
 // ---------------- regras de aplicação e prazo ----------------
-const aplica = (e, o) => !(o.fun && !e.funcionarios) && !(e.naoAplica || []).includes(o.k);
-// "Guias pagas": confirmação manual de pagamento (some para o cliente sem esperar a CND). Não tem prazo.
-const colunas = () => [...S.obrig, { k: "gpag", nome: "Guias pagas", semPrazo: true }, { k: "hon", nome: "Honorário", hon: true }];
+const regimeDe = (e) => e.regime || "simples";
+const REGIMES = [["simples", "Simples Nacional"], ["presumido", "Lucro Presumido"], ["real", "Lucro Real"], ["mei", "MEI"]];
+function valePara(e, vale) {
+  const r = regimeDe(e);
+  switch (vale || "todas") {
+    case "fun": return !!e.funcionarios;
+    case "simples": return r === "simples" || r === "mei";
+    case "mei": return r === "mei";
+    case "naoSimples": return r === "presumido" || r === "real";
+    case "presumido": return r === "presumido";
+    case "real": return r === "real";
+    case "ie": return !!e.ie;
+    case "ieNaoSimples": return !!e.ie && (r === "presumido" || r === "real");
+    default: return true;
+  }
+}
+const aplica = (e, o) => valePara(e, o.vale || (o.fun ? "fun" : "todas")) && !(e.naoAplica || []).includes(o.k);
+// tarefa ligada e que cai no mês de controle aberto (ex.: IRPJ/CSLL trimestral só em jan, abr, jul e out)
+const noMes = (o) => o.ativo !== false && (!o.meses || o.meses.includes(mesSel.getMonth() + 1));
+const colunas = () => S.obrig.filter(noMes);
 const prazoBruto = (e, o) => o.hon ? (Number(e.vencDia) || 10) : Number(o.dia) || 0;
 // prazo interno que cai em fim de semana ou feriado bancário é antecipado para o dia útil anterior
 const prazoDe = (e, o) => { const d = prazoBruto(e, o); if (!d) return 0; return diaUtilAnterior(diaDoMes(mesSel.getFullYear(), mesSel.getMonth(), d)).getDate(); };
@@ -233,33 +348,11 @@ function desenhar() {
 
 function telaMes() {
   const comp = new Date(mesSel.getFullYear(), mesSel.getMonth() - 1, 1);
-  const cols = colunas();
-  const emp = ativas();
-  let tot = 0, ok = 0, lt = 0, sn = 0, honAb = 0;
-  let linhas = "";
-  emp.forEach(e => {
-    const reg = S.controle[e.id] || {};
-    let temLate = false, temPend = false;
-    let tds = "";
-    cols.forEach(o => {
-      if (!aplica(e, o)) { tds += `<td><span class="na">—</span></td>`; return; }
-      const feito = !!reg[o.k];
-      const st = situacao(e, o, feito);
-      tot++; if (feito) ok++; else temPend = true;
-      if (st === "atrasado") { lt++; temLate = true; }
-      if (st === "logo") sn++;
-      if (o.hon && !feito) honAb++;
-      const quando = feito && reg[o.k].em ? new Date(reg[o.k].em).toLocaleString("pt-BR") : "";
-      tds += `<td><button class="chk ${feito ? "done" : ""} ${st === "atrasado" ? "late" : ""}" data-emp="${e.id}" data-k="${o.k}" title="${feito ? "Feito em " + quando : "Marcar como feito"}">${ic("i-check")}</button></td>`;
-    });
-    const cls = (S.filtro === "pendentes" && !temPend) || (S.filtro === "atrasadas" && !temLate) || (S.filtro === "func" && !e.funcionarios) ? "oculta" : "";
-    linhas += `<tr class="${cls}"><td><button class="lnk" data-ficha="${e.id}"><b>${esc(e.nome)}</b></button><small>${esc(resumoEmp(e))}</small></td>${tds}</tr>`;
-  });
-  const p = tot ? Math.round(ok / tot * 100) : 0;
-  const cab = `<tr><th>Empresa</th>${cols.map(o => {
-    const late = !o.hon && situacaoCab(o);
-    return `<th${o.k === "env" || o.k === "gpag" ? ' style="width:108px"' : ""}>${esc(o.nome)}<small class="${late ? "late" : ""}">${o.hon ? "venc. cliente" : o.semPrazo ? "confirmar" : "até dia " + prazoDe({}, o)}</small></th>`;
-  }).join("")}</tr>`;
+  const todas = ativas();
+  const emp = todas.filter(e => !S.regime || regimeDe(e) === S.regime);
+  const st = { tot: 0, ok: 0, lt: 0, sn: 0, honAb: 0 };
+  const quadros = SETORES.map(s => quadroSetor(s, emp, st)).join("");
+  const p = st.tot ? Math.round(st.ok / st.tot * 100) : 0;
   const novos = S.recebidos.slice(0, 5);
   const atencao = listaAtencao(emp);
   return `
@@ -270,18 +363,22 @@ function telaMes() {
   </div>
   <div class="kpis">
     <div class="kpi"><small>Concluído</small><div class="num">${p}%</div><div class="prog"><i style="width:${p}%"></i></div></div>
-    <div class="kpi"><small>Atrasadas</small><div class="num" style="color:var(--red)">${lt}</div></div>
-    <div class="kpi"><small>Vencem em 5 dias</small><div class="num" style="color:var(--amber)">${sn}</div></div>
-    <div class="kpi"><small>Honorários em aberto</small><div class="num">${honAb}</div></div>
+    <div class="kpi"><small>Atrasadas</small><div class="num" style="color:var(--red)">${st.lt}</div></div>
+    <div class="kpi"><small>Vencem em 5 dias</small><div class="num" style="color:var(--amber)">${st.sn}</div></div>
+    <div class="kpi"><small>Honorários em aberto</small><div class="num">${st.honAb}</div></div>
   </div>
-  <div class="panel">
-    <div class="panel-h"><h3>Empresas e tarefas</h3>
-      <div class="seg">${[["todas","Todas"],["pendentes","Pendentes"],["atrasadas","Atrasadas"],["func","Com funcionários"]].map(([k,t]) => `<button data-filtro="${k}" class="${S.filtro === k ? "on" : ""}">${t}</button>`).join("")}</div>
-    </div>
-    ${emp.length ? `<div class="tbl-wrap"><table class="ctl">${cab}${linhas}</table></div>
-    <div class="legend"><span><i style="background:var(--sage);border-color:var(--sage)"></i>feito</span><span><i></i>a fazer</span><span><i style="background:var(--red-soft);border-color:var(--red)"></i>atrasado</span><span>— não se aplica</span><span style="margin-left:auto">Clique para marcar. Fica registrado com data e hora.</span></div>`
-    : `<div class="vazio">Nenhuma empresa cadastrada ainda. Cadastre em <b>Clientes</b>.</div>`}
+  ${todas.length ? `
+  <div class="ctl-bar">
+    <div class="seg">${[["todas","Todas"],["pendentes","Pendentes"],["atrasadas","Atrasadas"],["func","Com funcionários"]].map(([k,t]) => `<button data-filtro="${k}" class="${S.filtro === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="seg">${[["", "Todos os regimes"], ...REGIMES.map(([v, n]) => [v, n.replace("Nacional", "").trim()])].map(([k, t]) => `<button data-regime="${k}" class="${(S.regime || "") === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <span class="ctl-dica">Clique na célula para marcar ou desmarcar.</span>
   </div>
+  ${emp.length ? quadros : `<div class="panel ctl-setor"><div class="vazio">Nenhuma empresa ativa com esse regime.</div></div>`}
+  <div class="panel ctl-hist">
+    <div class="legend"><span><i class="ck on" style="vertical-align:-4px;margin-right:5px">${ic("i-check")}</i>feito (data e quem marcou)</span><span><i class="ck" style="vertical-align:-4px;margin-right:5px"></i>a fazer</span><span><i class="ck late" style="vertical-align:-4px;margin-right:5px"></i>atrasado</span><span>— não se aplica</span><span style="margin-left:auto"><button class="btn btn-line btn-sm" data-hist>${S.hist ? "Fechar histórico" : "Histórico do mês"}</button></span></div>
+    ${S.hist ? blocoHistorico(emp) : ""}
+  </div>`
+  : `<div class="panel"><div class="vazio">Nenhuma empresa cadastrada ainda. Cadastre em <b>Clientes</b>.</div></div>`}
   <div class="cols2">
     <div class="panel"><div class="panel-h"><h3>Recebidos pelo site</h3><a class="btn btn-line btn-sm" data-ir="rec">Ver todos</a></div>
       ${novos.length ? `<ul class="list">${novos.map(itemRecebido).join("")}</ul>` : `<div class="vazio">Nenhum documento enviado pelo site ainda.</div>`}</div>
@@ -289,15 +386,54 @@ function telaMes() {
       ${atencao.length ? `<ul class="list">${atencao.join("")}</ul>` : `<div class="vazio">Nada atrasado neste mês.</div>`}</div>
   </div>`;
 }
+// um quadro (tabela) por setor; só entram as colunas e as empresas a que o setor se aplica
+function quadroSetor(s, emp, st) {
+  const cols = colunas().filter(o => (o.setor || "adm") === s.k && emp.some(e => aplica(e, o)));
+  if (!cols.length) return "";
+  const empS = emp.filter(e => cols.some(o => aplica(e, o)));
+  let linhas = "", atrasSetor = 0, visiveis = 0;
+  empS.forEach(e => {
+    const reg = S.controle[e.id] || {};
+    let temLate = false, temPend = false, tds = "";
+    cols.forEach(o => {
+      if (!aplica(e, o)) { tds += `<td><span class="na">—</span></td>`; return; }
+      const feito = !!reg[o.k];
+      const sit = situacao(e, o, feito);
+      st.tot++; if (feito) st.ok++; else temPend = true;
+      if (sit === "atrasado") { st.lt++; atrasSetor++; temLate = true; }
+      if (sit === "logo") st.sn++;
+      if (o.hon && !feito) st.honAb++;
+      const r = feito ? reg[o.k] : null, dt = r && r.em ? new Date(r.em) : null;
+      const quando = dt ? dt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "";
+      const dica = feito ? `Feito por ${quemMarcou(r)}${quando ? " em " + quando : ""}. Clique para desmarcar.` : sit === "atrasado" ? "Atrasado. Clique para marcar como feito." : "Clique para marcar como feito.";
+      const miolo = feito ? `<b><i class="ck on">${ic("i-check")}</i>${dt ? dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : "feito"}</b><small>${esc(quemMarcou(r))}</small>`
+        : sit === "atrasado" ? `<b><i class="ck late"></i><span>atrasado</span></b>` : `<i class="ck"></i>`;
+      tds += `<td><button class="tk ${feito ? "done" : sit === "atrasado" ? "late" : ""}" data-emp="${e.id}" data-k="${o.k}" title="${esc(dica)}">${miolo}</button></td>`;
+    });
+    const cls = (S.filtro === "pendentes" && !temPend) || (S.filtro === "atrasadas" && !temLate) || (S.filtro === "func" && !e.funcionarios) ? "oculta" : "";
+    if (!cls) visiveis++;
+    linhas += `<tr class="${cls}"><td><button class="lnk" data-ficha="${e.id}"><b>${esc(e.nome)}</b></button><small>${esc(resumoEmp(e))}</small></td>${tds}</tr>`;
+  });
+  if (!visiveis) return "";
+  const cab = `<tr><th>Empresa</th>${cols.map(o => {
+    const late = !o.hon && situacaoCab(o);
+    return `<th>${esc(o.nome)}<small class="${late ? "late" : ""}">${o.hon ? "venc. cliente" : "até dia " + prazoDe({}, o)}</small></th>`;
+  }).join("")}</tr>`;
+  return `<div class="panel ctl-setor">
+    <div class="panel-h"><h3>${esc(s.nome)}</h3>${atrasSetor ? `<span class="tag t-red">${atrasSetor} atrasada${atrasSetor > 1 ? "s" : ""}</span>` : `<span class="tag t-gray">em dia</span>`}</div>
+    <div class="tbl-wrap"><table class="ctl setor">${cab}${linhas}</table></div>
+  </div>`;
+}
 function situacaoCab(o) {
-  if (o.semPrazo) return false;
   const ref = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
   if (mesSel < ref) return true;
   return mesSel.getTime() === ref.getTime() && hoje.getDate() > prazoDe({}, o);
 }
 function resumoEmp(e) {
   const p = [];
+  p.push({ simples: "Simples", presumido: "Presumido", real: "Real", mei: "MEI" }[regimeDe(e)]);
   p.push(e.funcionarios ? "com funcionários" : "só pró-labore");
+  if (e.ie) p.push("contribuinte ICMS");
   if (e.fatorR) p.push("Fator R");
   if (!e.email) p.push("sem acesso ao site");
   return p.join(" · ");
@@ -308,7 +444,7 @@ function listaAtencao(emp) {
     const reg = S.controle[e.id] || {};
     const atras = colunas().filter(o => aplica(e, o) && situacao(e, o, !!reg[o.k]) === "atrasado");
     if (!atras.length) return;
-    out.push(`<li><div class="fl"><div class="fi" style="color:var(--red)">${ic("i-alert")}</div><div>${esc(e.nome)}<small>${esc(atras.map(o => o.nome).join(", "))}</small></div></div><span class="tag t-red">${atras.length} atrasada${atras.length > 1 ? "s" : ""}</span></li>`);
+    out.push(`<li><div class="fl"><div class="fi" style="color:var(--red)">${ic("i-alert")}</div><div>${esc(e.nome)}<small>${SETORES.map(s => { const n = atras.filter(o => (o.setor || "adm") === s.k).map(o => o.nome); return n.length ? `<b style="font-weight:700">${esc(s.nome.replace("Departamento ", ""))}:</b> ${esc(n.join(", "))}` : ""; }).filter(Boolean).join("<br>")}</small></div></div><span class="tag t-red">${atras.length} atrasada${atras.length > 1 ? "s" : ""}</span></li>`);
   });
   return out;
 }
@@ -347,15 +483,18 @@ function telaFicha() {
       <div class="field"><label>Vencimento do fechamento</label><input name="fechVenc" value="${esc(e.fechVenc || "")}" placeholder="ex.: 10/12 ou 07/12 e 20/12"></div>
       <div class="field full"><label>Pasta pública da empresa no Drive</label><input name="pasta" value="${esc(e.pastaId ? "https://drive.google.com/drive/folders/" + e.pastaId : "")}" placeholder="Cole o link da pasta da empresa em 03 - PUBLICO › PASTAS DE CLIENTES"><small>A pasta pública do cliente. É de lá que o site busca guias, folha, notas, declarações e boletos, e onde salva o que o cliente envia.</small></div>
       <div class="field full"><label>Pasta interna da empresa no Drive</label><input name="pastaInterna" value="${esc(e.pastaInternaId ? "https://drive.google.com/drive/folders/" + e.pastaInternaId : "")}" placeholder="Cole o link da pasta da empresa em 01 - CLIENTES › 02 - PESSOA JURÍDICA"><small>A cada 30 minutos o sistema copia daqui para a pasta pública o que é do cliente. As guias só saem depois de marcar "Guias enviadas".</small></div>
+      <div class="field full"><label>Regime tributário</label>
+        <div class="chips">${REGIMES.map(([v, n]) => `<label><input type="radio" name="regime" value="${v}" ${regimeDe(e) === v ? "checked" : ""}> ${n}</label>`).join("")}</div></div>
       <div class="field full"><label>Características</label>
         <div class="chips">
+          <label><input type="checkbox" name="ie" ${e.ie ? "checked" : ""}> Contribuinte do ICMS (inscrição estadual)</label>
           <label><input type="checkbox" name="funcionarios" ${e.funcionarios ? "checked" : ""}> Tem funcionários</label>
           <label><input type="checkbox" name="fatorR" ${e.fatorR ? "checked" : ""}> Fator R</label>
           <label><input type="checkbox" name="ativa" ${e.ativa !== false ? "checked" : ""}> Cliente ativa</label>
         </div></div>
       <div class="field full"><label>Tarefas que NÃO se aplicam a esta empresa</label>
-        <div class="chips">${colunas().map(o => `<label><input type="checkbox" name="na" value="${esc(o.k)}" ${(e.naoAplica || []).includes(o.k) ? "checked" : ""}> ${esc(o.nome)}</label>`).join("")}</div>
-        <small>Folha e FGTS já somem sozinhos para quem não tem funcionários.</small></div>
+        ${SETORES.map(s => { const os = S.obrig.filter(o => o.ativo !== false && (o.setor || "adm") === s.k && aplica({ ...e, naoAplica: [] }, o)); return os.length ? `<small style="margin-top:6px;font-weight:700;color:var(--ink-dim)">${esc(s.nome)}</small><div class="chips">${os.map(o => `<label><input type="checkbox" name="na" value="${esc(o.k)}" ${(e.naoAplica || []).includes(o.k) ? "checked" : ""}> ${esc(o.nome)}</label>`).join("")}</div>` : ""; }).join("")}
+        <small>As tarefas já somem sozinhas conforme funcionários, regime e ICMS (configurado em Obrigações e prazos). Aqui é só para exceções.</small></div>
       <div class="field full"><label>Observações internas (o cliente não vê)</label><textarea name="obs">${esc(e.obs || "")}</textarea></div>
     </div>
     <div id="f-msg"></div>
@@ -389,17 +528,36 @@ function telaHonorarios() {
   <p class="note">Em dezembro aparece também o <b>honorário de fechamento</b> de cada empresa, conforme o contrato. O boleto dele vai na mesma pasta, com <b>BOLETO FECHAMENTO</b> e o ano no nome (ex.: BOLETO FECHAMENTO 2026.pdf). O boleto aparece para o cliente quando estiver salvo na pasta pública dele, em <b>02 - NOTAS FISCAIS E RECIBOS</b> (no ano e no mês), com <b>BOLETO</b> e o mês no nome, por exemplo <b>BOLETO HONORÁRIOS 12-2026.pdf</b>. Quando você marca como pago, o botão de baixar some para ele.</p>`;
 }
 
+function ddCampo(nome, valor, opcoes) {
+  const atual = opcoes.find(([v]) => v === valor) || opcoes[0];
+  return `<div class="ddc"><input type="hidden" name="${nome}" value="${esc(atual[0])}"><button type="button" class="mp-btn ddc-btn"><span>${esc(atual[1])}</span><svg class="i dd-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="mp-pop dd-box ddc-pop" hidden>${opcoes.map(([v, t]) => `<button type="button" class="dd-op ${v === atual[0] ? "sel" : ""}" data-v="${esc(v)}">${esc(t)}</button>`).join("")}</div></div>`;
+}
 function telaObrigacoes() {
+  const ordem = S.obrig.map((o, i) => ({ o, i })).sort((a, b) => SETORES.findIndex(s => s.k === (a.o.setor || "adm")) - SETORES.findIndex(s => s.k === (b.o.setor || "adm")) || a.i - b.i);
+  const optSetor = SETORES.map(s => [s.k, s.nome]), optVale = Object.entries(VALE);
+  let setorAtual = null, linhas = "";
+  ordem.forEach(({ o, i }) => {
+    const s = o.setor || "adm";
+    if (s !== setorAtual) { setorAtual = s; linhas += `<div class="ob-grp">${esc((SETORES.find(x => x.k === s) || {}).nome || s)}</div>`; }
+    linhas += `<div class="ob-row ${o.ativo === false ? "off" : ""}" data-i="${i}">
+      <input type="text" name="nome" value="${esc(o.nome)}" required>
+      ${o.hon ? `<span class="ob-fixo">venc. cliente</span>` : `<input type="number" name="dia" min="1" max="31" value="${esc(o.dia)}" title="31 = último dia útil do mês">`}
+      ${ddCampo("setor", s, optSetor)}
+      ${ddCampo("vale", o.vale || (o.fun ? "fun" : "todas"), optVale)}
+      <label class="sw" title="Desligada: fica cadastrada, mas não aparece no controle"><input type="checkbox" name="ativo" ${o.ativo !== false ? "checked" : ""}> ligada</label>
+      ${o.hon ? `<span></span>` : `<button type="button" class="x" data-tirar="${i}" title="Tirar">×</button>`}
+      ${o.meses ? `<small class="ob-meses">Só aparece nos meses ${o.meses.map(m => cap(MESES[m - 1].slice(0, 3))).join(", ")} (trimestral).</small>` : ""}
+    </div>`;
+  });
   return `
-  <div class="top"><div><h1>Obrigações e prazos</h1><div class="meta">As colunas do controle do mês. O prazo é o dia do mês até quando a tarefa deve estar feita.</div></div></div>
-  <form class="panel" id="f-obr">
-    <div class="ob-row" style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);background:var(--paper-2)"><span>Tarefa</span><span>Até o dia</span><span>Só p/ quem tem funcionários</span><span></span></div>
-    ${S.obrig.map((o, i) => `<div class="ob-row" data-i="${i}"><input type="text" name="nome" value="${esc(o.nome)}" required><input type="number" name="dia" min="1" max="31" value="${esc(o.dia)}"><label class="sw"><input type="checkbox" name="fun" ${o.fun ? "checked" : ""}> sim</label><button type="button" class="x" data-tirar="${i}" title="Tirar">×</button></div>`).join("")}
+  <div class="top"><div><h1>Obrigações e prazos</h1><div class="meta">As tarefas do controle do mês, por setor. O prazo é o dia do mês até quando a tarefa deve estar feita (31 = último dia útil; fim de semana e feriado antecipam).</div></div></div>
+  <form class="panel ob-form" id="f-obr">
+    <div class="ob-row ob-cab"><span>Tarefa</span><span>Até o dia</span><span>Setor</span><span>Vale para</span><span></span><span></span></div>
+    ${linhas}
     <div class="acoes" style="padding-top:18px"><button type="button" class="btn btn-line btn-sm" id="b-add">Adicionar tarefa</button><button type="submit" class="btn btn-teal">Salvar</button></div>
   </form>
-  <p class="note">A coluna Honorário fica sempre por último e usa o dia de vencimento de cada empresa. Tirar uma tarefa não apaga o que já foi marcado nos meses anteriores.</p>`;
+  <p class="note">Mudou o setor de uma tarefa? Ela passa para o quadro do setor novo depois de salvar. "Vale para" decide sozinho em quais empresas a tarefa aparece (regime, funcionários e ICMS vêm da ficha de cada empresa). Desligar ou tirar uma tarefa não apaga o que já foi marcado nos meses anteriores.</p>`;
 }
-
 
 // ---------------- calculadora (uso interno) ----------------
 const CALC = { anexo: "III" };
@@ -467,6 +625,15 @@ function calcular() {
     <div class="destaque"><span>Economia com o Fator R</span><b class="${eco > 0 ? "ok-r" : "alerta-r"}">${brl(eco)} / mês</b></div>` : ""}`;
 }
 
+// histórico de marcações do mês (quem marcou/desmarcou e quando)
+function blocoHistorico(emp) {
+  const log = [...(S.controle._log || [])].sort((a, b) => String(b.em).localeCompare(String(a.em)));
+  const nomeEmp = (id) => (S.empresas.find(e => e.id === id) || {}).nome || id;
+  const nomeOb = (k) => k === "hon" ? "Honorário" : k === "fech" ? "Honorário de fechamento" : (S.obrig.find(o => o.k === k) || {}).nome || k;
+  if (!log.length) return `<div class="vazio" style="padding:14px 22px">Nenhuma marcação registrada neste mês ainda. As marcações feitas a partir de agora ficam guardadas aqui.</div>`;
+  return `<ul class="hist">${log.map(l => `<li><time>${new Date(l.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</time><span><b>${esc(quemMarcou(l))}</b> ${l.acao === "desmarcou" ? `<span class="des">desmarcou</span>` : "marcou"} ${esc(nomeOb(l.k))} · ${esc(nomeEmp(l.emp))}</span></li>`).join("")}</ul>`;
+}
+
 // ---------------- ações ----------------
 function ligar() {
   document.querySelectorAll("[data-mes]").forEach(b => b.onclick = () => { MS_ABERTO = false; mesSel = new Date(mesSel.getFullYear(), mesSel.getMonth() + Number(b.dataset.mes), 1); S.controle = {}; ouvirMes(); desenhar(); });
@@ -483,6 +650,8 @@ function ligar() {
       ap.querySelectorAll("[data-anexo]").forEach(x => x.classList.toggle("sel", x === b)); ap.hidden = true; calcular();
     });
   }
+  document.querySelectorAll("[data-hist]").forEach(b => b.onclick = () => { S.hist = !S.hist; desenhar(); });
+  document.querySelectorAll("[data-regime]").forEach(b => b.onclick = () => { S.regime = b.dataset.regime; desenhar(); });
   document.querySelectorAll("[data-filtro]").forEach(b => b.onclick = () => { S.filtro = b.dataset.filtro; desenhar(); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { S.aba = b.dataset.ir; desenhar(); });
   document.querySelectorAll("[data-ficha]").forEach(b => b.onclick = () => { S.aba = "cli"; S.editando = b.dataset.ficha; desenhar(); });
@@ -499,18 +668,30 @@ function ligar() {
     finally { bp.disabled = false; bp.textContent = "Publicar agora"; }
   };
   const t = document.querySelector("[data-teste-acesso]"); if (t) t.onclick = () => testarDrive(t.dataset.testeAcesso);
-  const fo = $("f-obr"); if (fo) { fo.onsubmit = salvarObrig; $("b-add").onclick = () => { coletarObrig(); S.obrig = [...S.obrig, { k: "t" + Date.now().toString(36), nome: "Nova tarefa", dia: 10 }]; desenhar(); };
+  document.querySelectorAll(".ddc").forEach(w => {
+    const btn = w.querySelector(".ddc-btn"), pop = w.querySelector(".ddc-pop"), inp = w.querySelector("input");
+    btn.onclick = (ev) => { ev.stopPropagation(); const ab = pop.hidden; document.querySelectorAll(".ddc-pop").forEach(p => p.hidden = true); pop.hidden = !ab; };
+    pop.onclick = (ev) => ev.stopPropagation();
+    pop.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { inp.value = b.dataset.v; btn.querySelector("span").textContent = b.textContent; pop.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("sel", x === b)); pop.hidden = true; });
+  });
+  const fo = $("f-obr"); if (fo) { fo.onsubmit = salvarObrig; $("b-add").onclick = () => { coletarObrig(); S.obrig = [...S.obrig, { k: "t" + Date.now().toString(36), setor: "adm", nome: "Nova tarefa", dia: 10, vale: "todas" }]; desenhar(); };
     document.querySelectorAll("[data-tirar]").forEach(b => b.onclick = () => { coletarObrig(); S.obrig = S.obrig.filter((_, i) => i !== Number(b.dataset.tirar)); desenhar(); }); }
 }
 
 async function marcar(b) {
   const id = b.dataset.emp, k = b.dataset.k;
-  const feito = !!S.controle[id]?.[k];
+  const atual = S.controle[id]?.[k], feito = !!atual;
+  if (feito) {
+    const q = atual.em ? new Date(atual.em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "";
+    if (!confirm(`Desmarcar? Foi marcado por ${quemMarcou(atual)}${q ? " em " + q : ""}. Fica registrado no histórico.`)) return;
+  }
   b.disabled = true;
   const ref = doc(db, "controle", chaveMes(mesSel));
+  const em = new Date().toISOString(), por = S.user.email, nome = EQUIPE[S.user.email.toLowerCase()] || S.user.email.split("@")[0];
+  const rastro = arrayUnion({ em, por, nome, emp: id, k, acao: feito ? "desmarcou" : "marcou" });
   try {
-    if (feito) await updateDoc(ref, { [`${id}.${k}`]: deleteField() });
-    else await setDoc(ref, { [id]: { [k]: { em: new Date().toISOString() } } }, { merge: true });
+    if (feito) await updateDoc(ref, { [`${id}.${k}`]: deleteField(), _log: rastro });
+    else await setDoc(ref, { [id]: { [k]: { em, por, nome } }, _log: rastro }, { merge: true });
   } catch (e) { console.error(e); toast("Não consegui gravar (" + (e.code || "erro") + ")"); b.disabled = false; }
 }
 
@@ -546,6 +727,8 @@ async function salvarEmpresa(ev) {
     pastaId,
     pastaInternaId,
     funcionarios: !!f.get("funcionarios"),
+    regime: String(f.get("regime") || "simples"),
+    ie: !!f.get("ie"),
     fatorR: !!f.get("fatorR"),
     ativa: !!f.get("ativa"),
     naoAplica: f.getAll("na").map(String),
@@ -577,12 +760,17 @@ function coletarObrig() {
   const linhas = [...document.querySelectorAll("#f-obr .ob-row[data-i]")];
   S.obrig = linhas.map(l => {
     const o = S.obrig[Number(l.dataset.i)];
-    return { k: o.k, nome: l.querySelector("[name=nome]").value.trim() || o.nome, dia: Math.min(31, Math.max(1, Number(l.querySelector("[name=dia]").value) || o.dia)), ...(l.querySelector("[name=fun]").checked ? { fun: true } : {}) };
+    const dia = l.querySelector("[name=dia]");
+    const novo = { ...o, nome: l.querySelector("[name=nome]").value.trim() || o.nome, setor: l.querySelector("[name=setor]").value, vale: l.querySelector("[name=vale]").value };
+    if (dia) novo.dia = Math.min(31, Math.max(1, Number(dia.value) || o.dia || 10));
+    delete novo.fun;
+    if (l.querySelector("[name=ativo]").checked) delete novo.ativo; else novo.ativo = false;
+    return novo;
   });
 }
 async function salvarObrig(ev) {
   ev.preventDefault(); coletarObrig();
-  try { await setDoc(doc(db, "config", "obrigacoes"), { lista: S.obrig, atualizadoEm: new Date().toISOString() }); toast("Prazos salvos"); }
+  try { await setDoc(doc(db, "config", "obrigacoes"), { lista: S.obrig, versao: 3, atualizadoEm: new Date().toISOString() }); toast("Prazos salvos"); }
   catch (e) { toast("Não consegui salvar (" + (e.code || "erro") + ")"); }
 }
 

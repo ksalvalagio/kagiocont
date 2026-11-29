@@ -61,13 +61,20 @@
   .mp{position:relative}
   .mp-btn{width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;color:var(--ink)}
   .mp-btn svg{width:18px;height:18px;color:var(--ink-dim)}
-  .mp-pop{margin-top:6px;background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 14px 34px rgba(17,24,39,.16);padding:12px;max-width:340px}
+  .mp-pop,.pop-box{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px rgba(17,24,39,.14);padding:10px;max-width:320px;font-family:'Figtree',system-ui,sans-serif}
+  .dd-box{display:grid;gap:2px}
+  .dd-op{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;font-weight:500;padding:9px 12px;border-radius:10px;border:0;background:none;color:var(--ink);cursor:pointer}
+  .dd-op:hover{background:var(--paper-2)}
+  .dd-op.sel{background:var(--navy);color:#fff;font-weight:700}
+  .mp-btn .dd-seta{fill:none;stroke:currentColor;stroke-width:2}
+  .mp-btn.sm{width:auto;gap:10px;padding:7px 14px;border-radius:999px;font-size:.86rem;font-weight:600}
+  .rs-pop{margin:0 0 16px}
   .mp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
   .mp-h b{font-size:1rem}
   .mp-h button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--ink)}
   .mp-h button:disabled{opacity:.35;cursor:default}
   .mp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .mp-g button{padding:10px 0;border-radius:10px;border:1px solid transparent;background:var(--paper-2);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .mp-g button{padding:9px 0;border-radius:10px;border:1px solid transparent;background:var(--paper-2);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink)}
   .mp-g button.hoje{border-color:var(--teal)}
   .mp-g button.sel{background:var(--navy);color:#fff}
   .side .mob-mais,.side a .tc{display:none}
@@ -96,7 +103,7 @@
     .hello .sit{flex-direction:column;flex-wrap:nowrap}
     .hello .sit div{flex:none;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
     .hello .sit div b{margin-top:0;text-align:right}
-    .filtros input,.filtros select{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
+    .filtros input,.filtros select,.filtros .mp-btn.fp-btn{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
   }
   .side .who button{background:none;border:0;color:var(--teal-mid);font:inherit;font-weight:700;padding:0;cursor:pointer;margin-top:6px}
   .vazio{padding:24px 22px;color:var(--ink-dimmer);font-size:.92rem}
@@ -119,7 +126,7 @@
   .barras div.atual i{background:var(--teal)}
   .barras em{font-style:normal;font-size:.62rem;color:var(--ink-dimmer);font-weight:600}
   .pagas{display:flex;gap:12px;align-items:center;background:var(--green-soft);color:var(--green);border-radius:14px;padding:14px 18px;font-weight:600;font-size:.92rem}
-  .form{display:grid;gap:16px;padding:22px;grid-template-columns:1fr 1fr}
+  .form{display:grid;gap:16px;padding:22px;grid-template-columns:1fr 1fr;align-items:start}
   .form .full{grid-column:1/-1}
   .field small{color:var(--ink-dimmer);font-size:.76rem}
   @media(max-width:600px){.form{grid-template-columns:1fr}}
@@ -129,6 +136,11 @@
   .filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--paper-2)}
   .filtros input,.filtros select{font:inherit;font-size:.88rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff}
   .filtros input{flex:1;min-width:180px}
+  .filtros .fp-btn{flex:0 1 240px;width:auto;font-size:.88rem;padding:9px 12px}
+  .fp-pop{order:9;flex:1 1 100%}
+  .fp-pop .pop-box{margin-top:0}
+  .mp-g button:disabled{opacity:.35;cursor:default}
+  .fp-todas{width:100%;justify-content:center;margin-top:10px}
   .chips-f{display:flex;gap:6px;flex-wrap:wrap}
   .chips-f button{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--ink-dim)}
   .chips-f button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -422,15 +434,22 @@ function cardGuia(g) {
 const pct = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 const curto = (v) => v >= 1000 ? (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil" : String(Math.round(v));
 const MES3 = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+let RS_ABERTO = false, RS_ANO = null;
+function popResumo(comp) {
+  if (!RS_ABERTO) return "";
+  const lista = compsDisponiveis(); const anosP = [...new Set(lista.map(c => c.slice(3)))].sort();
+  if (!RS_ANO) RS_ANO = comp.slice(3);
+  return `<div class="pop-box rs-pop">${gradeComp("rs", RS_ANO, comp, new Set(lista), anosP[0] || RS_ANO, anosP[anosP.length - 1] || RS_ANO)}</div>`;
+}
 function seletorComp(comp) {
   const lista = compsDisponiveis();
   if (lista.length < 2) return "";
-  return `<select data-comp-sel style="font:inherit;font-size:.86rem;font-weight:600;padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);background:#fff">${lista.map(c => `<option value="${esc(c)}" ${c === comp ? "selected" : ""}>${esc(nomeMes(c))}</option>`).join("")}</select>`;
+  return `<button type="button" class="mp-btn sm" data-rs><span>${esc(nomeMes(comp))}</span>${ic("i-cal")}</button>`;
 }
 function blocoResumo(comp) {
   RS = RSC[comp] || (RSC._padrao && RSC._padrao.comp === comp ? RSC._padrao : null);
   const m = Number(comp.slice(0, 2)) - 1, a = comp.slice(3);
-  const cab = `<div class="resumo-h"><h2>Resumo de ${esc(MESES[m])}/${esc(a)}</h2>${seletorComp(comp)}</div>`;
+  const cab = `<div class="resumo-h"><h2>Resumo de ${esc(MESES[m])}/${esc(a)}</h2>${seletorComp(comp)}</div>${popResumo(comp)}`;
   if (!RS) return `<div class="resumo">${cab}<div class="carregando" style="padding:0">Montando o resumo do mês…</div></div>`;
   if (RS.erro || RS.faturamento == null) return `<div class="resumo">${cab}<div class="vazio" style="padding:0">Ainda não há declaração do Simples desta competência para montar o resumo.</div></div>`;
   const varAnt = RS.faturamentoAnterior ? (RS.faturamento - RS.faturamentoAnterior) / RS.faturamentoAnterior : null;
@@ -461,22 +480,14 @@ function telaInicio() {
     ...(A.folha || []).filter(f => f.comp === comp),
     ...(A.certidoes || []).slice(0, 1)
   ] : [];
-  const nome = (R.empresa || "").split(" ").slice(0, 2).join(" ");
+  const nome = R.empresa || "";
   const mesNome = MESES[Number(comp.slice(0, 2)) - 1];
   const ehAtual = comp === compAnterior();
   const frase = !todasMes.length ? `As guias de ${mesNome} aparecem aqui assim que ficarem prontas.` : guiasMes.length ? `As guias de ${mesNome} já estão disponíveis.` : `As guias de ${mesNome} estão pagas. Está tudo em dia.`;
   return `
-  <div class="hello">
-    <div><h1>Olá, ${esc(nome)} 👋</h1><p>${esc(frase)}${pend ? " Falta o extrato bancário para fecharmos o mês." : ""}</p></div>
-    <div class="sit">
-      <div><small>Guias de ${esc(mesNome)}</small><b style="color:${todasMes.length && !guiasMes.length ? "var(--sage-light)" : "#fff"}">${A ? (!todasMes.length ? "em preparo" : !guiasMes.length ? "pagas" : guiasMes.length + " a pagar") : "…"}</b></div>
-      <div><small>Pendente com você</small><b style="color:${pend ? "#E0A276" : "var(--sage-light)"}">${pend ? "1 documento" : "nada"}</b></div>
-      <div><small>Honorário</small><b style="color:${R.honorario?.pagoMes ? "var(--sage-light)" : "#fff"}">${R.honorario?.pagoMes ? "em dia" : "vence dia " + esc(R.honorario?.vencDia || 10)}</b></div>
-    </div>
-  </div>
+  <div class="hello"><div><h1>Olá, ${esc(nome)} 👋</h1></div></div>
   ${blocoResumo(comp)}
-  <div class="sec-t"><h2>Guias de ${esc(mesNome)}</h2><button class="btn btn-line btn-sm" data-ir="gui">Ver histórico</button></div>
-  ${A ? (A.erro ? estado() : guiasMes.length ? `<div class="guias">${guiasMes.map(cardGuia).join("")}</div>` : pagasMes.length ? `<div class="pagas">${ic("i-check")}<span>Guias de ${esc(mesNome)} pagas${(R.guiasPagas || []).includes(comp) ? " (confirmado pela Kagio)" : informado(pagasMes[0]) ? " (pagamento marcado por você em " + esc(new Date(informado(pagasMes[0])).toLocaleDateString("pt-BR")) + ")" : ""}. Nada a pagar agora.</span></div>` : `<div class="panel"><div class="vazio">${ehAtual ? `As guias da competência ${esc(comp.replace("-", "/"))} ainda não estão aqui. Assim que ficarem prontas, aparecem nesta tela.` : `As guias de ${esc(comp.replace("-", "/"))} não estão na sua pasta.`}</div></div>`) : estado()}
+  ${blocoCalendario()}
   <div class="cols2">
     <div class="panel"><div class="panel-h"><h3>O que falta você mandar</h3></div>
       ${pend ? `<ul class="list"><li><div class="fl"><div class="fi" style="color:var(--amber)">${ic("i-bank")}</div><div>Extrato bancário e documentos do mês<small>conta da empresa</small></div></div><button class="btn btn-teal btn-sm" data-ir="env">Enviar</button></li></ul>` : `<div class="vazio">Tudo certo por aqui. Obrigado!</div>`}</div>
@@ -490,11 +501,34 @@ const F = { gui: { q: "", per: "", dep: "" }, dec: { q: "", per: "", dep: "" }, 
 const anoDe = (f) => (f.comp ? f.comp.slice(3) : ((f.nome.match(/20\d{2}/) || [""])[0] || f.ano || (f.criado || "").slice(0, 4)));
 const semAcento = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let LISTA = null; // função que desenha a lista da tela atual
+function gradeComp(pre, ano, sel, disp, minA, maxA) {
+  const grade = MESES.map((n, i) => { const c = String(i + 1).padStart(2, "0") + "-" + ano; return `<button type="button" data-${pre}-mes="${c}" class="${sel === c ? "sel" : ""}" ${!disp || disp.has(c) ? "" : "disabled"}>${cap(n.slice(0, 3))}</button>`; }).join("");
+  return `<div class="mp-h"><button type="button" data-${pre}-ano="-1" aria-label="Ano anterior" ${ano <= minA ? "disabled" : ""}>‹</button><b>${esc(ano)}</b><button type="button" data-${pre}-ano="1" aria-label="Próximo ano" ${ano >= maxA ? "disabled" : ""}>›</button></div><div class="mp-g">${grade}</div>`;
+}
+function seletorFiltro(id, periodos) {
+  const f = F[id], disp = new Set(periodos.map(p => p.v));
+  const anosP = [...new Set(periodos.map(p => p.v.slice(3)))].sort();
+  if (!f.anoV) f.anoV = f.per ? f.per.slice(3) : (anosP[anosP.length - 1] || String(hoje.getFullYear()));
+  const ano = f.anoV, minA = anosP[0] || ano, maxA = anosP[anosP.length - 1] || ano;
+  return `<button type="button" class="mp-btn fp-btn" data-fp><span>${f.per ? esc(nomeMes(f.per)) : "Competência: todas"}</span>${ic("i-cal")}</button>
+    <div class="fp-pop" ${f.aberto ? "" : "hidden"}><div class="pop-box">
+      ${gradeComp("fp", ano, f.per, disp, minA, maxA)}
+      <button type="button" class="btn btn-line btn-sm fp-todas" data-fp-mes="">Todas as competências</button>
+    </div></div>`;
+}
+// filtro de texto (ex.: ano do Contábil) no mesmo estilo
+function seletorLista(id, periodos, rotuloPer) {
+  const f = F[id];
+  const ops = [{ v: "", t: rotuloPer === "Ano" ? "Todos os anos" : rotuloPer + ": todas" }, ...periodos];
+  const atual = ops.find(o => o.v === f.per) || ops[0];
+  return `<button type="button" class="mp-btn fp-btn" data-fd><span>${f.per ? esc(atual.t) : esc(rotuloPer) + ": todos"}</span><svg class="i dd-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="fp-pop" ${f.aberto ? "" : "hidden"}><div class="pop-box dd-box">${ops.map(o => `<button type="button" class="dd-op ${o.v === f.per ? "sel" : ""}" data-fd-op="${esc(o.v)}">${esc(o.t)}</button>`).join("")}</div></div>`;
+}
 function barraFiltro(id, { periodos = [], rotuloPer = "Competência", deps = null, busca = "Buscar pelo nome do arquivo" } = {}) {
   const f = F[id];
   return `<div class="filtros" data-filtro="${id}">
     <input type="search" data-f="q" placeholder="${esc(busca)}" value="${esc(f.q)}">
-    ${periodos.length ? `<select data-f="per"><option value="">${esc(rotuloPer)}: todas</option>${periodos.map(p => `<option value="${esc(p.v)}" ${f.per === p.v ? "selected" : ""}>${esc(p.t)}</option>`).join("")}</select>` : ""}
+    ${periodos.length && rotuloPer === "Competência" ? seletorFiltro(id, periodos) : periodos.length ? seletorLista(id, periodos, rotuloPer) : ""}
     ${deps ? `<div class="chips-f">${deps.map(d => `<button data-dep="${esc(d.v)}" class="${f.dep === d.v ? "on" : ""}">${esc(d.t)}</button>`).join("")}</div>` : ""}
   </div>`;
 }
@@ -518,7 +552,7 @@ function blocoCalendario() {
   if (!A || A.erro) return "";
   const comV = (A.guias || []).map(g => ({ g, v: vencData(g) })).filter(x => x.v);
   const anosG = comV.map(x => x.v.getFullYear());
-  const minA = Math.min(hoje.getFullYear(), ...anosG), maxA = Math.max(hoje.getFullYear(), ...anosG);
+  const minA = Math.min(hoje.getFullYear() - 1, ...anosG), maxA = Math.max(hoje.getFullYear() + 1, ...anosG);
   if (CAL_ANO == null) CAL_ANO = hoje.getFullYear();
   const meses = MESES.map((n, i) => {
     const doMes = comV.filter(x => x.v.getFullYear() === CAL_ANO && x.v.getMonth() === i).map(x => statusGuia(x.g));
@@ -581,7 +615,7 @@ async function contestar(b) {
 }
 function telaGuias() {
   const guias = (A && A.guias) || [];
-  return telaComFiltro(`<div class="top"><div><h1>Guias</h1><div class="meta">Calendário de tributos e todas as guias por competência</div></div></div>${blocoCalendario()}<div class="sec-t"><h2>Histórico de guias</h2></div>`, "gui",
+  return telaComFiltro(`<div class="top"><div><h1>Guias</h1><div class="meta">Todas as guias de impostos por competência. As que estão em aberto aparecem no calendário de tributos, no Início.</div></div></div>`, "gui",
     { periodos: competencias(guias), deps: [{ v: "", t: "Todas" }, { v: "fiscal", t: "Fiscal (DAS)" }, { v: "pessoal", t: "Pessoal (INSS/FGTS)" }] },
     () => {
       const l = filtrar("gui", guias, depGuia).map(g => ({ ...g, sub: g.rotulo + (g.valor != null ? " · " + brl(g.valor) : "") + (g.venc ? " · vence " + g.venc : "") + (guiaPaga(g) ? " · paga" : statusGuia(g) === "venc" ? " · vencida" : " · em aberto") }));
@@ -591,7 +625,7 @@ function telaGuias() {
 function telaDeclaracoes() {
   const dec = (A && A.declaracoes) || [];
   return telaComFiltro(`<div class="top"><div><h1>Declarações</h1><div class="meta">Declarações e recibos entregues pela Kagio (Simples Nacional, DCTFWeb e outras)</div></div></div>`, "dec",
-    { periodos: anos(dec), rotuloPer: "Ano", deps: [{ v: "", t: "Todas" }, { v: "fiscal", t: "Fiscal" }, { v: "pessoal", t: "Pessoal" }] },
+    { periodos: competencias(dec), deps: [{ v: "", t: "Todas" }, { v: "fiscal", t: "Fiscal" }, { v: "pessoal", t: "Pessoal" }] },
     () => {
       const l = filtrar("dec", dec, depDecl).map(d => ({ ...d, sub: depDecl(d) === "pessoal" ? "Pessoal" : "Fiscal" }));
       return l.length ? porMes(l).map(gr => `<div class="grupo">${esc(nomeMes(gr.comp))}</div><ul class="list">${gr.itens.map(f => item(f)).join("")}</ul>`).join("") : `<div class="vazio">Nenhuma declaração com esse filtro.</div>`;
@@ -664,7 +698,8 @@ function telaHonorarios() {
 }
 // seletor de mês e ano do envio (grade com os 12 meses, até o fim do ano que vem)
 const compDe = (d) => String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear();
-let ENV_MES = null, ENV_ANO = null;
+let ENV_MES = null, ENV_ANO = null, ENV_TIPO = "extrato";
+const TIPOS_ENVIO = [{ v: "extrato", t: "Extrato bancário" }, { v: "notas", t: "Notas fiscais" }, { v: "funcionario", t: "Documento de funcionário" }, { v: "outro", t: "Outro" }];
 function gradeMeses() {
   const sel = ENV_MES || compDe(hoje), atual = compDe(hoje), max = hoje.getFullYear() + 1;
   return `<div class="mp-h"><button type="button" data-mp-ano="-1" aria-label="Ano anterior">‹</button><b>${ENV_ANO}</b><button type="button" data-mp-ano="1" aria-label="Próximo ano" ${ENV_ANO >= max ? "disabled" : ""}>›</button></div>
@@ -676,16 +711,25 @@ function ligarSeletorMes() {
     pop.querySelectorAll("[data-mp-ano]").forEach(b => b.onclick = (ev) => { ev.stopPropagation(); ENV_ANO += Number(b.dataset.mpAno); pintar(); });
     pop.querySelectorAll("[data-mp-mes]").forEach(b => b.onclick = () => { ENV_MES = b.dataset.mpMes; $("e-mes").value = ENV_MES; btn.querySelector("span").textContent = nomeMes(ENV_MES); pop.hidden = true; });
   };
-  btn.onclick = (ev) => { ev.stopPropagation(); if (pop.hidden) { ENV_ANO = Number((ENV_MES || compDe(hoje)).slice(3)); pintar(); } pop.hidden = !pop.hidden; };
+  btn.onclick = (ev) => { ev.stopPropagation(); const tp = $("e-tipo-pop"); if (tp) tp.hidden = true; if (pop.hidden) { ENV_ANO = Number((ENV_MES || compDe(hoje)).slice(3)); pintar(); } pop.hidden = !pop.hidden; };
   pop.onclick = (ev) => ev.stopPropagation();
+  const tb = $("e-tipo-btn"), tp = $("e-tipo-pop");
+  if (tb && tp) {
+    tb.onclick = (ev) => { ev.stopPropagation(); pop.hidden = true; tp.hidden = !tp.hidden; };
+    tp.onclick = (ev) => ev.stopPropagation();
+    tp.querySelectorAll("[data-tipo]").forEach(b => b.onclick = () => {
+      ENV_TIPO = b.dataset.tipo; $("e-tipo").value = ENV_TIPO; tb.querySelector("span").textContent = b.textContent;
+      tp.querySelectorAll("[data-tipo]").forEach(x => x.classList.toggle("sel", x === b)); tp.hidden = true;
+    });
+  }
 }
-document.addEventListener("click", () => { const pop = $("e-mes-pop"); if (pop) pop.hidden = true; });
+document.addEventListener("click", () => { ["e-mes-pop", "e-tipo-pop"].forEach(id => { const p = $(id); if (p) p.hidden = true; }); });
 function telaEnviar() {
   const mesSel = ENV_MES || compDe(hoje);
   return `<div class="top"><div><h1>Enviar documentos</h1><div class="meta">O arquivo vai direto para a pasta da sua empresa no escritório</div></div></div>
   <div class="panel">
-    <div style="padding:22px 22px 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:620px">
-      <div class="field"><label>Tipo de documento</label><select id="e-tipo"><option value="extrato">Extrato bancário</option><option value="notas">Notas fiscais</option><option value="funcionario">Documento de funcionário</option><option value="outro">Outro</option></select></div>
+    <div style="padding:22px 22px 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:620px;align-items:start">
+      <div class="field"><label>Tipo de documento</label><input type="hidden" id="e-tipo" value="${ENV_TIPO}"><button type="button" class="mp-btn" id="e-tipo-btn"><span>${esc(TIPOS_ENVIO.find(x => x.v === ENV_TIPO).t)}</span><svg class="i dd-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="mp-pop dd-box" id="e-tipo-pop" hidden>${TIPOS_ENVIO.map(x => `<button type="button" class="dd-op ${x.v === ENV_TIPO ? "sel" : ""}" data-tipo="${x.v}">${esc(x.t)}</button>`).join("")}</div></div>
       <div class="field"><label>Mês de referência</label><input type="hidden" id="e-mes" value="${mesSel}"><div class="mp"><button type="button" class="mp-btn" id="e-mes-btn"><span>${esc(nomeMes(mesSel))}</span><svg class="i"><use href="/assets/icones.svg#i-cal"/></svg></button><div class="mp-pop" id="e-mes-pop" hidden></div></div></div>
     </div>
     <label class="drop" id="drop"><input type="file" id="e-arq" multiple accept=".pdf,.ofx,.xml,.csv,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.txt"><svg class="i"><use href="/assets/icones.svg#i-upload"/></svg><b>Arraste o arquivo aqui ou clique para escolher</b><small>PDF, OFX, XML, CSV, Excel, foto ou ZIP · até 15 MB por arquivo</small></label>
@@ -698,7 +742,9 @@ function telaEnviar() {
 function ligar() {
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { tela = b.dataset.ir; desenhar(); scrollTo(0, 0); });
   document.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrir(b));
-  const cs = document.querySelector("[data-comp-sel]"); if (cs) cs.onchange = () => escolherComp(cs.value);
+  const rb = document.querySelector("[data-rs]"); if (rb) rb.onclick = () => { RS_ABERTO = !RS_ABERTO; RS_ANO = null; desenhar(); };
+  document.querySelectorAll("[data-rs-ano]").forEach(b => b.onclick = () => { RS_ANO = String(Number(RS_ANO) + Number(b.dataset.rsAno)); desenhar(); });
+  document.querySelectorAll("[data-rs-mes]").forEach(b => b.onclick = () => { RS_ABERTO = false; escolherComp(b.dataset.rsMes); });
   document.querySelectorAll("[data-paguei]").forEach(b => b.onclick = () => jaPaguei(b));
   document.querySelectorAll("[data-cal-ano]").forEach(b => b.onclick = () => { CAL_ANO += Number(b.dataset.calAno); desenhar(); });
   const bc = document.querySelector("[data-contestar]"); if (bc) bc.onclick = () => { $("ct-box").hidden = !$("ct-box").hidden; if (!$("ct-box").hidden) $("ct-texto").focus(); };
@@ -709,6 +755,10 @@ function ligar() {
     const id = bar.dataset.filtro;
     const atualizar = () => { const l = $("lista"); if (l && LISTA) { l.innerHTML = LISTA(); ligarLista(); } };
     bar.querySelectorAll("[data-f]").forEach(el => el.addEventListener("input", () => { F[id][el.dataset.f] = el.value; atualizar(); }));
+    const fb = bar.querySelector("[data-fp]") || bar.querySelector("[data-fd]"); if (fb) fb.onclick = () => { F[id].aberto = !F[id].aberto; desenhar(); };
+    bar.querySelectorAll("[data-fd-op]").forEach(b => b.onclick = () => { F[id].per = b.dataset.fdOp; F[id].aberto = false; desenhar(); });
+    bar.querySelectorAll("[data-fp-ano]").forEach(b => b.onclick = () => { F[id].anoV = String(Number(F[id].anoV) + Number(b.dataset.fpAno)); desenhar(); });
+    bar.querySelectorAll("[data-fp-mes]").forEach(b => b.onclick = () => { F[id].per = b.dataset.fpMes; F[id].aberto = false; if (b.dataset.fpMes) F[id].anoV = b.dataset.fpMes.slice(3); desenhar(); });
     bar.querySelectorAll("[data-dep]").forEach(b => b.onclick = () => { F[id].dep = b.dataset.dep; bar.querySelectorAll("[data-dep]").forEach(x => x.classList.toggle("on", x === b)); atualizar(); });
   }
   ligarLista();

@@ -47,8 +47,28 @@
   .field .chips input{width:16px;height:16px;margin:0;flex:none}
   .calc{display:grid;gap:20px}
   @media(min-width:1100px){.calc{grid-template-columns:1fr 1fr}}
-  .calc .form{grid-template-columns:1fr 1fr}
-  .calc .field select{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff;width:100%}
+  .calc .form{grid-template-columns:1fr 1fr;align-items:start}
+  .mp-btn{width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;color:var(--ink);height:48px;box-sizing:border-box}
+  .mp-btn svg{width:18px;height:18px;color:var(--ink-dim)}
+  .mp-btn .dd-seta{fill:none;stroke:currentColor;stroke-width:2}
+  .mp-pop,.pop-box{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px rgba(17,24,39,.14);padding:10px;max-width:320px;font-family:'Figtree',system-ui,sans-serif}
+  .dd-box{display:grid;gap:2px}
+  .dd-op{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;font-weight:500;padding:9px 12px;border-radius:10px;border:0;background:none;color:var(--ink);cursor:pointer}
+  .dd-op:hover{background:var(--paper-2)}
+  .dd-op.sel{background:var(--navy);color:#fff;font-weight:700}
+  .mp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .mp-h b{font-size:1rem}
+  .mp-h button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+  .mp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mp-g button{padding:9px 0;border-radius:10px;border:1px solid transparent;background:var(--paper-2);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .mp-g button.hoje{border-color:var(--teal)}
+  .mp-g button.sel{background:var(--navy);color:#fff}
+  /* mês do Controle e dos Honorários: clica no nome e abre o calendário */
+  .mes-wrap{position:relative}
+  .mes .mes-lbl{width:auto;display:flex;align-items:center;gap:8px;font:inherit;font-size:.84rem;font-weight:600;padding:0 10px;min-width:150px;justify-content:center;color:var(--ink)}
+  .mes .mes-lbl svg{width:16px;height:16px;color:var(--ink-dim)}
+  .mes-pop{position:absolute;right:0;top:100%;z-index:40;width:280px}
+  @media(max-width:700px){.mes-pop{right:auto;left:0}}
   .res{padding:4px 22px 18px}
   .res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:500}
   .res div:last-child{border-bottom:0}
@@ -112,6 +132,16 @@ const OBRIG_PADRAO = [
 const S = { user: null, empresas: [], obrig: OBRIG_PADRAO, controle: {}, recebidos: [], aba: "mes", filtro: "todas" };
 const hoje = new Date();
 let mesSel = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+let MS_ABERTO = false, MS_ANO = null;
+function seletorMes() {
+  const ano = MS_ANO ?? mesSel.getFullYear();
+  const grade = MESES.map((n, i) => {
+    const sel = ano === mesSel.getFullYear() && i === mesSel.getMonth(), h = ano === hoje.getFullYear() && i === hoje.getMonth();
+    return `<button type="button" data-ms-mes="${i}" class="${sel ? "sel" : ""} ${h && !sel ? "hoje" : ""}">${cap(n.slice(0, 3))}</button>`;
+  }).join("");
+  return `<div class="mes-wrap"><div class="mes"><button data-mes="-1" aria-label="Mês anterior">‹</button><button type="button" class="mes-lbl" data-ms aria-label="Escolher o mês"><span>${cap(MESES[mesSel.getMonth()])} ${mesSel.getFullYear()}</span>${ic("i-cal")}</button><button data-mes="1" aria-label="Próximo mês">›</button></div>
+    ${MS_ABERTO ? `<div class="pop-box mes-pop"><div class="mp-h"><button type="button" data-ms-ano="-1" aria-label="Ano anterior">‹</button><b>${ano}</b><button type="button" data-ms-ano="1" aria-label="Próximo ano">›</button></div><div class="mp-g">${grade}</div></div>` : ""}</div>`;
+}
 const chaveMes = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 const ativas = () => S.empresas.filter(e => e.ativa !== false).sort((a, b) => a.nome.localeCompare(b.nome));
 
@@ -123,6 +153,10 @@ onAuthStateChanged(auth, (u) => {
   $("quem-email").textContent = u.email;
   $("app").hidden = false;
   iniciar();
+});
+document.addEventListener("click", () => {
+  const ap = document.querySelector("[data-anexo-pop]"); if (ap) ap.hidden = true;
+  if (MS_ABERTO) { MS_ABERTO = false; MS_ANO = null; desenhar(); }
 });
 $("btn-sair").addEventListener("click", async () => { await signOut(auth); location.replace("/escritorio/"); });
 
@@ -232,7 +266,7 @@ function telaMes() {
   <div class="top">
     <div><h1>Controle do mês</h1><div class="meta">Hoje, ${hoje.toLocaleDateString("pt-BR")} · competência ${String(comp.getMonth() + 1).padStart(2, "0")}/${comp.getFullYear()}</div></div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-line btn-sm" id="b-publicar" title="Copia agora da pasta interna para a pública o que é do cliente">Publicar agora</button>
-    <div class="mes"><button data-mes="-1" aria-label="Mês anterior">‹</button><b>${cap(MESES[mesSel.getMonth()])} ${mesSel.getFullYear()}</b><button data-mes="1" aria-label="Próximo mês">›</button></div></div>
+    ${seletorMes()}</div>
   </div>
   <div class="kpis">
     <div class="kpi"><small>Concluído</small><div class="num">${p}%</div><div class="prog"><i style="width:${p}%"></i></div></div>
@@ -342,7 +376,7 @@ function telaHonorarios() {
   const pagos = emp.filter(e => S.controle[e.id]?.hon).reduce((s, e) => s + (Number(e.honorario) || 0), 0);
   return `
   <div class="top"><div><h1>Honorários</h1><div class="meta">${cap(MESES[mesSel.getMonth()])} ${mesSel.getFullYear()} · recebido ${brl(pagos)} de ${brl(total)}</div></div>
-    <div class="mes"><button data-mes="-1">‹</button><b>${cap(MESES[mesSel.getMonth()])} ${mesSel.getFullYear()}</b><button data-mes="1">›</button></div></div>
+    ${seletorMes()}</div>
   <div class="panel">${emp.length ? `<ul class="list">${emp.map(e => {
     const reg = S.controle[e.id]?.hon;
     const st = situacao(e, { k: "hon", hon: true }, !!reg);
@@ -379,7 +413,7 @@ function telaCalculadora() {
       <div class="form">
         ${campo("fat", "Faturamento do mês (R$)")}
         ${campo("rbt12", "Receita dos últimos 12 meses (RBT12)")}
-        <div class="field"><label>Anexo</label><select data-c-in="anexo">${Object.keys(ANEXOS).map(k => `<option value="${k}" ${CALC.anexo === k ? "selected" : ""}>${esc(ANEXOS[k].nome)}</option>`).join("")}</select></div>
+        <div class="field"><label>Anexo</label><button type="button" class="mp-btn" data-anexo-btn><span>${esc(ANEXOS[CALC.anexo].nome)}</span><svg class="i dd-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="mp-pop dd-box" data-anexo-pop hidden>${Object.keys(ANEXOS).map(k => `<button type="button" class="dd-op ${CALC.anexo === k ? "sel" : ""}" data-anexo="${k}">${esc(ANEXOS[k].nome)}</button>`).join("")}</div></div>
         ${campo("pro", "Pró-labore do mês (R$)")}
       </div>
       <div class="res" id="calc-res"></div>
@@ -435,7 +469,20 @@ function calcular() {
 
 // ---------------- ações ----------------
 function ligar() {
-  document.querySelectorAll("[data-mes]").forEach(b => b.onclick = () => { mesSel = new Date(mesSel.getFullYear(), mesSel.getMonth() + Number(b.dataset.mes), 1); S.controle = {}; ouvirMes(); desenhar(); });
+  document.querySelectorAll("[data-mes]").forEach(b => b.onclick = () => { MS_ABERTO = false; mesSel = new Date(mesSel.getFullYear(), mesSel.getMonth() + Number(b.dataset.mes), 1); S.controle = {}; ouvirMes(); desenhar(); });
+  document.querySelectorAll("[data-ms]").forEach(b => b.onclick = (ev) => { ev.stopPropagation(); MS_ABERTO = !MS_ABERTO; MS_ANO = null; desenhar(); });
+  document.querySelectorAll(".mes-pop").forEach(p => p.onclick = (ev) => ev.stopPropagation());
+  document.querySelectorAll("[data-ms-ano]").forEach(b => b.onclick = () => { MS_ANO = (MS_ANO ?? mesSel.getFullYear()) + Number(b.dataset.msAno); desenhar(); });
+  document.querySelectorAll("[data-ms-mes]").forEach(b => b.onclick = () => { mesSel = new Date(MS_ANO ?? mesSel.getFullYear(), Number(b.dataset.msMes), 1); MS_ABERTO = false; MS_ANO = null; S.controle = {}; ouvirMes(); desenhar(); });
+  const an = document.querySelector("[data-anexo-btn]"), ap = document.querySelector("[data-anexo-pop]");
+  if (an && ap) {
+    an.onclick = (ev) => { ev.stopPropagation(); ap.hidden = !ap.hidden; };
+    ap.onclick = (ev) => ev.stopPropagation();
+    ap.querySelectorAll("[data-anexo]").forEach(b => b.onclick = () => {
+      CALC.anexo = b.dataset.anexo; an.querySelector("span").textContent = b.textContent;
+      ap.querySelectorAll("[data-anexo]").forEach(x => x.classList.toggle("sel", x === b)); ap.hidden = true; calcular();
+    });
+  }
   document.querySelectorAll("[data-filtro]").forEach(b => b.onclick = () => { S.filtro = b.dataset.filtro; desenhar(); });
   document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { S.aba = b.dataset.ir; desenhar(); });
   document.querySelectorAll("[data-ficha]").forEach(b => b.onclick = () => { S.aba = "cli"; S.editando = b.dataset.ficha; desenhar(); });

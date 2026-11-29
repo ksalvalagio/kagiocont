@@ -39,7 +39,8 @@
   .toast.on{display:block}
   .btn-red{background:var(--red-soft);color:var(--red)}
   /* ficha da empresa: campos alinhados e opções em uma linha */
-  .form .field{display:flex;flex-direction:column;gap:6px;align-self:start}
+  .form .field{display:flex;flex-direction:column;gap:6px;align-self:start;min-width:0}
+  .form .field > label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .form .field input,.form .field select{height:48px;box-sizing:border-box}
   .form .field textarea{min-height:90px}
   .field .chips label{text-transform:none;letter-spacing:0;white-space:nowrap;font-size:.86rem;font-weight:600;color:var(--ink);padding:8px 14px;gap:8px;line-height:1.2}
@@ -308,7 +309,7 @@ function telaFicha() {
       <div class="field full"><label>E-mail de acesso à área do cliente</label><input name="email" type="email" value="${esc(e.email || "")}" placeholder="financeiro@empresa.com.br"><small>Use o e-mail da empresa. É por ele que o cliente recebe o link para entrar.</small></div>
       <div class="field"><label>Honorário mensal (R$)</label><input name="honorario" inputmode="decimal" value="${e.honorario ? String(e.honorario).replace(".", ",") : ""}"></div>
       <div class="field"><label>Dia de vencimento</label><input name="vencDia" type="number" min="1" max="31" value="${esc(e.vencDia || 10)}"></div>
-      <div class="field"><label>Honorário de fechamento (R$)</label><input name="fechValor" inputmode="decimal" value="${e.fechValor ? String(e.fechValor).replace(".", ",") : ""}"><small>O valor anual previsto no contrato (o "13º").</small></div>
+      <div class="field"><label title="Honorário de fechamento anual (o 13º do contrato)">Fechamento anual (R$)</label><input name="fechValor" inputmode="decimal" value="${e.fechValor ? String(e.fechValor).replace(".", ",") : ""}"><small>O valor anual previsto no contrato (o "13º").</small></div>
       <div class="field"><label>Vencimento do fechamento</label><input name="fechVenc" value="${esc(e.fechVenc || "")}" placeholder="ex.: 10/12 ou 07/12 e 20/12"></div>
       <div class="field full"><label>Pasta pública da empresa no Drive</label><input name="pasta" value="${esc(e.pastaId ? "https://drive.google.com/drive/folders/" + e.pastaId : "")}" placeholder="Cole o link da pasta da empresa em 03 - PUBLICO › PASTAS DE CLIENTES"><small>A pasta pública do cliente. É de lá que o site busca guias, folha, notas, declarações e boletos, e onde salva o que o cliente envia.</small></div>
       <div class="field full"><label>Pasta interna da empresa no Drive</label><input name="pastaInterna" value="${esc(e.pastaInternaId ? "https://drive.google.com/drive/folders/" + e.pastaInternaId : "")}" placeholder="Cole o link da pasta da empresa em 01 - CLIENTES › 02 - PESSOA JURÍDICA"><small>A cada 30 minutos o sistema copia daqui para a pasta pública o que é do cliente. As guias só saem depois de marcar "Guias enviadas".</small></div>

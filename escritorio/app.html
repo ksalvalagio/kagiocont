@@ -172,7 +172,7 @@ const EMAIL_OK = (e) => /^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e);
 // Obrigações padrão (prazos de referência: a Kariny ajusta em "Obrigações e prazos").
 // Tarefas do controle do mês, por setor. Prazo = dia do mês de controle (antecipa para o dia útil anterior).
 // vale: a quem a tarefa se aplica (ver VALE). meses: só aparece nesses meses de controle. ativo:false = cadastrada, mas desligada.
-const SETORES = [{ k: "pes", nome: "Departamento Pessoal" }, { k: "fis", nome: "Fiscal" }, { k: "con", nome: "Contábil" }, { k: "adm", nome: "Administrativo" }];
+const SETORES = [{ k: "pes", nome: "Pessoal" }, { k: "fis", nome: "Fiscal" }, { k: "con", nome: "Contábil" }, { k: "adm", nome: "Administrativo" }];
 const VALE = { todas: "Todas as empresas", fun: "Quem tem funcionários", simples: "Simples Nacional (inclui MEI)", mei: "MEI", naoSimples: "Fora do Simples", presumido: "Lucro Presumido", real: "Lucro Real", ie: "Contribuinte do ICMS", ieNaoSimples: "Contribuinte do ICMS fora do Simples" };
 const OBRIG_PADRAO = [
   { k: "docp", setor: "pes", nome: "Documentos", dia: 5 },

@@ -38,6 +38,12 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.88rem;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
   .toast.on{display:block}
   .btn-red{background:var(--red-soft);color:var(--red)}
+  /* ficha da empresa: campos alinhados e opções em uma linha */
+  .form .field{display:flex;flex-direction:column;gap:6px;align-self:start}
+  .form .field input,.form .field select{height:48px;box-sizing:border-box}
+  .form .field textarea{min-height:90px}
+  .field .chips label{text-transform:none;letter-spacing:0;white-space:nowrap;font-size:.86rem;font-weight:600;color:var(--ink);padding:8px 14px;gap:8px;line-height:1.2}
+  .field .chips input{width:16px;height:16px;margin:0;flex:none}
   .calc{display:grid;gap:20px}
   @media(min-width:1100px){.calc{grid-template-columns:1fr 1fr}}
   .calc .form{grid-template-columns:1fr 1fr}

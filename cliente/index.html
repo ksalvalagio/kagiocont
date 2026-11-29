@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Área do cliente · Kagio Contabilidade</title>
+<meta name="theme-color" content="#111827">
+<link rel="stylesheet" href="/assets/kagio-app.css?v=2">
+<style>
+  .app{min-height:100vh}
+  /* entrada */
+  .entrada-fundo{background:var(--navy);min-height:100vh;display:grid;place-items:center;padding:20px}
+  .entrada{background:var(--paper);border-radius:22px;padding:38px 32px;max-width:420px;width:100%;text-align:center}
+  .entrada .logo{align-items:center;margin-bottom:26px}
+  .entrada .logo b{font-size:1.6rem;font-weight:800}
+  .entrada .logo small{opacity:.55}
+  .entrada h1{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+  .entrada p{color:var(--ink-dim);font-size:.95rem;margin-bottom:22px}
+  .entrada input{font:inherit;width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line-2);margin-bottom:12px;background:#fff}
+  .entrada .btn{width:100%;justify-content:center}
+  .msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.88rem;text-align:left}
+  .msg.ok{background:var(--green-soft);color:var(--green)}
+  .msg.erro{background:var(--red-soft);color:var(--red)}
+  .entrada .rodape{margin-top:22px;font-size:.85rem}
+  .entrada .rodape a{color:var(--teal-deep);text-decoration:none;font-weight:600}
+  /* área */
+  .side .who button{background:none;border:0;color:var(--teal-mid);font:inherit;font-weight:700;padding:0;cursor:pointer;margin-top:6px}
+  .vazio{padding:24px 22px;color:var(--ink-dimmer);font-size:.92rem}
+  .carregando{padding:20px 22px;color:var(--ink-dimmer);font-size:.9rem}
+  .grupo{padding:12px 22px 6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .resumo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px}
+  .resumo-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .resumo-h h2{font-size:1.15rem;font-weight:800}
+  .resumo-h small{color:var(--ink-dimmer);font-size:.8rem}
+  .rkpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:900px){.rkpis{grid-template-columns:repeat(4,1fr)}}
+  .rkpi{background:var(--paper-2);border-radius:14px;padding:14px 16px}
+  .rkpi small{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim)}
+  .rkpi b{display:block;font-size:1.35rem;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+  .rkpi span{display:block;font-size:.78rem;color:var(--ink-dim);margin-top:2px;font-weight:500}
+  .rkpi span.sobe{color:var(--green)} .rkpi span.desce{color:var(--red)}
+  .barras{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:18px;padding-top:6px}
+  .barras div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .barras i{display:block;width:100%;max-width:34px;background:var(--mist);border-radius:6px 6px 2px 2px;min-height:3px}
+  .barras div.atual i{background:var(--teal)}
+  .barras em{font-style:normal;font-size:.62rem;color:var(--ink-dimmer);font-weight:600}
+  .pagas{display:flex;gap:12px;align-items:center;background:var(--green-soft);color:var(--green);border-radius:14px;padding:14px 18px;font-weight:600;font-size:.92rem}
+  .form{display:grid;gap:16px;padding:22px;grid-template-columns:1fr 1fr}
+  .form .full{grid-column:1/-1}
+  .field small{color:var(--ink-dimmer);font-size:.76rem}
+  @media(max-width:600px){.form{grid-template-columns:1fr}}
+  .drop{display:block}
+  .drop svg{display:block;margin:0 auto 10px}
+  .drop.arrastando{border-color:var(--sage);background:var(--green-soft)}
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .filtros input,.filtros select{font:inherit;font-size:.88rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff}
+  .filtros input{flex:1;min-width:180px}
+  .chips-f{display:flex;gap:6px;flex-wrap:wrap}
+  .chips-f button{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--ink-dim)}
+  .chips-f button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .mais{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--paper-2);padding:12px;font:inherit;font-size:.84rem;font-weight:700;color:var(--teal-deep);cursor:pointer}
+  .wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .wa-float .bubble{background:#fff;color:var(--navy);font-size:.82rem;font-weight:700;padding:9px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+  .wa-float:hover .bubble{opacity:1;transform:none}
+  .wa-float .circle{width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:transform .15s}
+  .wa-float:hover .circle{transform:scale(1.06)}
+  .wa-float .circle svg{width:28px;height:28px;fill:currentColor}
+  @media(max-width:520px){.wa-float .bubble{display:none}}
+  .drop input{display:none}
+  .drop{cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.88rem;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;max-width:90vw;text-align:center}
+  .toast.on{display:block}
+  .wa-side{margin-top:10px}
+  .guia .acts .btn{flex:none}
+</style>
+</head>
+<body>
+<!-- entrada -->
+<div class="entrada-fundo" id="entrada">
+  <section class="entrada">
+    <div class="logo"><b>KAGIO</b><small>ÁREA DO CLIENTE</small></div>
+    <h1>Área do cliente</h1>
+    <p id="entrada-texto">Digite o e-mail da sua empresa cadastrado na Kagio. Vamos te mandar um link para entrar, sem senha.</p>
+    <form id="form-email">
+      <input type="email" id="email" required placeholder="email@suaempresa.com.br" autocomplete="email">
+      <button class="btn btn-teal" id="btn-link" type="submit">Receber link de acesso</button>
+    </form>
+    <div id="entrada-msg"></div>
+    <div class="rodape"><a href="/">← Voltar para o site</a></div>
+  </section>
+</div>
+
+<!-- área -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="logo" href="/"><b>KAGIO</b><small>ÁREA DO CLIENTE</small></a>
+    <a data-c="ini" class="on"><svg class="i"><use href="/assets/icones.svg#i-home"/></svg>Início</a>
+    <a data-c="gui"><svg class="i"><use href="/assets/icones.svg#i-receipt"/></svg>Guias</a>
+    <a data-c="dec"><svg class="i"><use href="/assets/icones.svg#i-file"/></svg>Declarações</a>
+    <a data-c="fol"><svg class="i"><use href="/assets/icones.svg#i-users"/></svg>Folha e pró-labore</a>
+    <a data-c="con"><svg class="i"><use href="/assets/icones.svg#i-ledger"/></svg>Contábil</a>
+    <a data-c="env"><svg class="i"><use href="/assets/icones.svg#i-upload"/></svg>Enviar documentos</a>
+    <a data-c="emp"><svg class="i"><use href="/assets/icones.svg#i-build"/></svg>Minha empresa</a>
+    <a data-c="rel"><svg class="i"><use href="/assets/icones.svg#i-chart"/></svg>Relatórios</a>
+    <a data-c="hon"><svg class="i"><use href="/assets/icones.svg#i-coin"/></svg>Honorários</a>
+    <div class="who"><b id="who-emp"></b><span id="who-email"></span><br><button id="btn-sair" type="button">Sair</button></div>
+  </aside>
+  <main class="main" id="tela"></main>
+</div>
+<a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Falar com a Kagio no WhatsApp" hidden>
+  <span class="bubble">Fale com a gente no WhatsApp</span>
+  <span class="circle"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="/assets/icones.svg#i-wa"/></svg></span>
+</a>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { auth, db, CONFIGURADO, ponte, PONTE_URL } from "/assets/kagio-firebase.js";
+import { isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { vencimentoPadrao } from "/assets/dias-uteis.js";
+
+const WHATS = "5566992568559";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic = (n) => `<svg class="i"><use href="/assets/icones.svg#${n}"/></svg>`;
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
+const brl = (v) => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const toast = (t) => { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3200); };
+const nomeMes = (comp) => { const [m, a] = String(comp || "").split("-"); return m && a ? cap(MESES[Number(m) - 1]) + "/" + a : "Sem competência"; };
+const hoje = new Date();
+const compAnterior = () => { const d = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1); return String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); };
+const compAtual = () => String(hoje.getMonth() + 1).padStart(2, "0") + "-" + hoje.getFullYear();
+// vencimento padrão das guias mensais: dia 20 do mês seguinte à competência (a data exata está na guia)
+const venc20 = (comp) => { const [m, a] = String(comp).split("-").map(Number); if (!m) return ""; const d = new Date(a, m, 20); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); };
+
+if (auth) auth.languageCode = "pt";
+$("wa-float").href = `https://wa.me/${WHATS}?text=${encodeURIComponent("Oi, Kariny! Tudo bem?")}`;
+
+/* ---------------- entrada por link no e-mail ---------------- */
+const CHAVE_EMAIL = "kagio-cont-email";
+const lerEmail = () => { try { return localStorage.getItem(CHAVE_EMAIL) || ""; } catch (e) { return ""; } };
+const guardarEmail = (v) => { try { v ? localStorage.setItem(CHAVE_EMAIL, v) : localStorage.removeItem(CHAVE_EMAIL); } catch (e) {} };
+const mensagem = (tipo, texto) => { $("entrada-msg").innerHTML = `<div class="msg ${tipo}">${texto}</div>`; };
+
+if (!CONFIGURADO) {
+  mensagem("erro", "A área do cliente ainda está sendo preparada. Em breve estará disponível.");
+  $("btn-link").disabled = true;
+} else {
+  if (isSignInWithEmailLink(auth, location.href)) {
+    // o link do e-mail já traz o e-mail da empresa (parâmetro "e"); se não trouxer, usa o guardado ou pede para confirmar
+    let doLink = "";
+    try { const e = new URLSearchParams(location.search).get("e"); if (e) doLink = atob(e.replace(/-/g, "+").replace(/_/g, "/")).trim().toLowerCase(); } catch (err) {}
+    const salvo = doLink || lerEmail();
+    $("entrada-texto").textContent = salvo ? "Entrando na área do cliente…" : "Confirme o e-mail da empresa para entrar.";
+    $("btn-link").textContent = "Entrar";
+    if (salvo) { $("email").value = salvo; entrarComLink(salvo); } else $("email").focus();
+  }
+  $("form-email").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("email").value.trim().toLowerCase();
+    if (!email) return;
+    if (isSignInWithEmailLink(auth, location.href)) { entrarComLink(email); return; }
+    $("btn-link").disabled = true;
+    try {
+      // o e-mail sai do script da Kagio (em português e com a marca), não do Firebase
+      await ponte("Acesso", "enviarLink", { email, origem: location.origin });
+      guardarEmail(email);
+      mensagem("ok", `Se <b>${esc(email)}</b> estiver cadastrado, o link de acesso chega em instantes. Abra o e-mail neste mesmo aparelho e toque em <b>Entrar na área do cliente</b>. Olhe também no spam.`);
+    } catch (err) {
+      console.error(err);
+      mensagem("erro", "Não deu para mandar o link agora. Tente de novo em instantes.");
+    } finally { $("btn-link").disabled = false; }
+  });
+  $("btn-sair").addEventListener("click", () => signOut(auth));
+  onAuthStateChanged(auth, aoEntrar);
+}
+async function entrarComLink(email) {
+  try {
+    await signInWithEmailLink(auth, email, location.href);
+    guardarEmail("");
+    history.replaceState(null, "", location.pathname);
+  } catch (e) {
+    console.error(e);
+    mensagem("erro", e.code === "auth/invalid-action-code" || e.code === "auth/expired-action-code"
+      ? "Esse link já foi usado, expirou ou não é o mais recente. Use sempre o <b>último e-mail</b> que chegou, ou peça um link novo abaixo."
+      : e.code === "auth/invalid-email" ? "Esse e-mail não é o mesmo para o qual mandamos o link."
+      : "Não deu para entrar agora (" + esc(e.code || "erro") + "). Tente de novo.");
+    history.replaceState(null, "", location.pathname);
+    $("entrada-texto").textContent = "Digite o e-mail da sua empresa cadastrado na Kagio. Vamos te mandar um link para entrar, sem senha.";
+    $("btn-link").textContent = "Receber link de acesso";
+  }
+}
+
+/* ---------------- área ---------------- */
+let U = null, R = null, A = null, tela = "ini", pararResumo = null, carregandoArq = false;
+function aoEntrar(u) {
+  if (pararResumo) { pararResumo(); pararResumo = null; }
+  U = u; R = null; A = null;
+  $("entrada").hidden = !!u; $("app").hidden = !u; $("wa-float").hidden = !u;
+  if (!u) return;
+  const email = String(u.email || "").toLowerCase();
+  // a última lista de documentos fica guardada neste aparelho: aparece na hora e é atualizada em seguida
+  try { const g = JSON.parse(localStorage.getItem("kagio-cont-arq-" + email) || "null"); if (g && g.guias) { A = g; A.velho = true; } } catch (e) {}
+  $("who-email").textContent = email;
+  $("tela").innerHTML = `<div class="carregando">Carregando…</div>`;
+  pararResumo = onSnapshot(doc(db, "portal", email), (s) => {
+    if (!s.exists() || s.data().ativo === false) return semCadastro(email, s.exists());
+    R = s.data();
+    $("who-emp").textContent = R.empresa || "";
+    desenhar();
+    if ((!A || A.velho) && !carregandoArq) carregarArquivos();
+  }, () => semCadastro(email));
+}
+function semCadastro(email, encerrado) {
+  $("tela").innerHTML = `<div class="hello"><div><h1>Olá!</h1><p>${encerrado ? "O acesso desta empresa à área do cliente está desativado." : "Ainda não encontramos uma área para " + esc(email) + "."} Se achar que é um engano, fale com a gente pelo WhatsApp.</p></div></div>
+    <a class="btn btn-teal" href="https://wa.me/${WHATS}" target="_blank" rel="noopener">Falar no WhatsApp</a>`;
+}
+async function carregarArquivos() {
+  carregandoArq = true;
+  try {
+    A = await ponte("Portal", "arquivos", {}, await U.getIdToken());
+    try { localStorage.setItem("kagio-cont-arq-" + String(U.email || "").toLowerCase(), JSON.stringify(A)); } catch (e) {}
+  }
+  catch (e) { console.error(e); if (!A || A.velho !== true) A = { erro: e.message || "Não deu para carregar os arquivos agora." }; }
+  carregandoArq = false; desenhar();
+  buscarValores();
+  desenhar(); // o início pede o resumo da competência que estiver na tela
+}
+let RS = null, compSel = null;
+const RSC = {}; // resumo de cada competência já carregada
+function compsDisponiveis() {
+  if (!A || A.erro) return [];
+  const s = new Set((A.guias || []).map(g => g.comp).filter(Boolean));
+  (A.declaracoes || []).forEach(d => { if (d.comp && /^DEC\b/i.test(d.nome) && /SIMPLES/i.test(d.nome)) s.add(d.comp); });
+  return [...s].sort((a, b) => ordComp(b) - ordComp(a)).slice(0, 24);
+}
+function compAtualSel() {
+  const lista = compsDisponiveis();
+  if (compSel && (lista.includes(compSel) || !lista.length)) return compSel;
+  return lista.includes(compAnterior()) ? compAnterior() : (lista[0] || compAnterior());
+}
+async function buscarResumo(comp) {
+  const email = String(U.email || "").toLowerCase();
+  const alvo = comp || "";
+  const ch = "kagio-cont-resumo-" + email + (alvo ? "-" + alvo : "");
+  try { const g = JSON.parse(localStorage.getItem(ch) || "null"); if (g && !RSC[g.comp || alvo]) { RSC[g.comp || alvo] = g; if (!alvo) RSC._padrao = g; desenhar(); } } catch (e) {}
+  try {
+    const r = await ponte("Portal", "resumo", alvo ? { comp: alvo } : {}, await U.getIdToken());
+    RSC[r.comp || alvo] = r; if (!alvo) RSC._padrao = r;
+    try { localStorage.setItem(ch, JSON.stringify(r)); } catch (e) {}
+    desenhar();
+  } catch (e) { console.error("resumo", e); RSC[alvo] = RSC[alvo] || { comp: alvo, erro: true }; desenhar(); }
+}
+function escolherComp(c) { compSel = c; if (!RSC[c]) { RSC[c] = null; buscarResumo(c); } desenhar(); }
+// guia paga: já venceu e existe certidão negativa (federal; FGTS para o FGTS) emitida depois do vencimento
+const dataDe = (s) => { const m = String(s || "").match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
+function vencData(g) { if (g.venc) return dataDe(g.venc); return vencimentoPadrao(g.comp, g.rotulo); }
+function certidaoQuita(g) {
+  const fgts = /FGTS/i.test(g.rotulo || "");
+  const v = vencData(g); if (!v) return null;
+  return ((A && A.certidoes) || []).find(c => !c.positiva && c.emissao && dataDe(c.emissao) >= v && (fgts ? /fgts|crf/i.test(c.nome) : /federal|cnd/i.test(c.nome) && !/fgts|crf|estadual|sefaz|municip|trabalh|relat/i.test(c.nome)));
+}
+const informado = (g) => (R && R.informados || {})[g.id];
+async function jaPaguei(b) {
+  b.disabled = true; b.textContent = "Enviando…";
+  try {
+    const r = await ponte("Portal", "informarPago", { fileId: b.dataset.paguei, comp: b.dataset.comp }, await U.getIdToken());
+    R.informados = { ...(R.informados || {}), [b.dataset.paguei]: r.informado };
+    toast("Obrigado! Avisamos a Kagio.");
+    desenhar();
+  } catch (e) { toast(e.message || "Não deu para avisar agora."); b.disabled = false; b.textContent = "Já paguei"; }
+}
+function guiaPaga(g) { if ((R && R.guiasPagas || []).includes(g.comp)) return true; const v = vencData(g); const h = new Date(); h.setHours(0, 0, 0, 0); return !!(v && v < h && certidaoQuita(g)); }
+async function buscarValores() {
+  if (!A || A.erro) return;
+  const recentes = [...new Set((A.guias || []).map(g => g.comp))].sort((a, b) => ordComp(b) - ordComp(a)).slice(0, 2);
+  const faltam = (A.guias || []).filter(g => g.valor == null && recentes.includes(g.comp)).map(g => g.id);
+  if (!faltam.length) return;
+  try {
+    const v = await ponte("Portal", "valores", { ids: faltam }, await U.getIdToken());
+    let mudou = false;
+    (A.guias || []).forEach(g => { if (v[g.id]) { Object.assign(g, v[g.id]); mudou = true; } else if (faltam.includes(g.id)) g.valor = g.valor ?? null; });
+    // o que não deu para ler fica sem valor (o PDF continua disponível)
+    (A.guias || []).forEach(g => { if (faltam.includes(g.id) && !v[g.id]) g.semValor = true; });
+    try { localStorage.setItem("kagio-cont-arq-" + String(U.email || "").toLowerCase(), JSON.stringify(A)); } catch (e) {}
+    desenhar();
+  } catch (e) { console.error("valores", e); (A.guias || []).forEach(g => { if (faltam.includes(g.id)) g.semValor = true; }); desenhar(); }
+}
+document.querySelectorAll("[data-c]").forEach(a => a.addEventListener("click", () => { tela = a.dataset.c; desenhar(); scrollTo(0, 0); }));
+
+function desenhar() {
+  if (!R) return;
+  document.querySelectorAll("[data-c]").forEach(a => a.classList.toggle("on", a.dataset.c === tela));
+  const t = { ini: telaInicio, gui: telaGuias, dec: telaDeclaracoes, fol: telaFolha, con: telaContabil, env: telaEnviar, emp: telaEmpresa, rel: telaRelatorios, hon: telaHonorarios }[tela] || telaInicio;
+  $("tela").innerHTML = t();
+  ligar();
+}
+const estado = () => A ? (A.erro ? `<div class="vazio">${esc(A.erro)}</div>` : "") : `<div class="carregando">Buscando os documentos…</div>`;
+const ICONE = { extrato: "i-bank", nota: "i-notes", guia: "i-receipt", holerite: "i-payslip", prolabore: "i-boss", folha: "i-sum", relatorio: "i-chart", certidao: "i-shield", contabil: "i-ledger", boleto: "i-boleto", legal: "i-file", contrato: "i-file", outro: "i-file" };
+const item = (f, extra = "") => `<li><div class="fl"><div class="fi">${ic(ICONE[f.tipo] || "i-file")}</div><div>${esc(f.nome)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</div></div><div style="display:flex;gap:8px;align-items:center">${extra}<button class="btn btn-line btn-sm" data-abrir="${esc(f.id)}">Baixar</button></div></li>`;
+function porMes(lista) {
+  const g = {};
+  (lista || []).forEach(f => { (g[f.comp || "0"] ||= []).push(f); });
+  return Object.keys(g).sort((a, b) => ordComp(b) - ordComp(a)).map(k => ({ comp: k, itens: g[k] }));
+}
+const ordComp = (c) => { const [m, a] = String(c).split("-").map(Number); return a ? a * 100 + m : 0; };
+const lista = (arr, vazio) => arr && arr.length ? `<ul class="list">${arr.map(f => item(f)).join("")}</ul>` : `<div class="vazio">${vazio}</div>`;
+const listaPorMes = (arr, vazio) => arr && arr.length ? porMes(arr).map(g => `<div class="grupo">${esc(nomeMes(g.comp))}</div><ul class="list">${g.itens.map(f => item(f)).join("")}</ul>`).join("") : `<div class="vazio">${vazio}</div>`;
+
+const vencDe = (g) => { if (g.venc) return g.venc.slice(0, 5); const d = vencimentoPadrao(g.comp, g.rotulo); return d ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") : ""; };
+function cardGuia(g) {
+  const v = vencData(g); const h0 = new Date(); h0.setHours(0, 0, 0, 0);
+  const venceu = v && v < h0;
+  return `<div class="guia"><div class="gh"><h4>${esc(g.rotulo)}</h4><span class="tag ${venceu ? "t-gray" : "t-amb"}" title="${venceu ? "O pagamento é confirmado pela próxima certidão negativa" : ""}">${venceu ? "venceu " + esc(vencDe(g)) + " · confirmando pagamento" : "vence " + esc(vencDe(g))}</span></div>
+    <div class="val num">${g.valor != null ? esc(brl(g.valor)) : `<span style="font-size:1rem;color:var(--ink-dimmer);font-weight:600">${g.semValor ? "valor na guia" : "lendo o valor…"}</span>`}</div>
+    <div class="ven">Competência ${esc(g.comp.replace("-", "/"))}</div>
+    <div class="acts"><button class="btn btn-teal btn-sm" data-abrir="${esc(g.id)}">Baixar PDF</button>${g.linha ? `<button class="btn btn-line btn-sm" data-copiar="${esc(g.linha)}">Copiar código</button>` : ""}<button class="btn btn-line btn-sm" data-paguei="${esc(g.id)}" data-comp="${esc(g.comp)}">Já paguei</button></div></div>`;
+}
+const pct = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+const curto = (v) => v >= 1000 ? (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil" : String(Math.round(v));
+const MES3 = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function seletorComp(comp) {
+  const lista = compsDisponiveis();
+  if (lista.length < 2) return "";
+  return `<select data-comp-sel style="font:inherit;font-size:.86rem;font-weight:600;padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);background:#fff">${lista.map(c => `<option value="${esc(c)}" ${c === comp ? "selected" : ""}>${esc(nomeMes(c))}</option>`).join("")}</select>`;
+}
+function blocoResumo(comp) {
+  RS = RSC[comp] || (RSC._padrao && RSC._padrao.comp === comp ? RSC._padrao : null);
+  const m = Number(comp.slice(0, 2)) - 1, a = comp.slice(3);
+  const cab = `<div class="resumo-h"><h2>Resumo de ${esc(MESES[m])}/${esc(a)}</h2>${seletorComp(comp)}</div>`;
+  if (!RS) return `<div class="resumo">${cab}<div class="carregando" style="padding:0">Montando o resumo do mês…</div></div>`;
+  if (RS.erro || RS.faturamento == null) return `<div class="resumo">${cab}<div class="vazio" style="padding:0">Ainda não há declaração do Simples desta competência para montar o resumo.</div></div>`;
+  const varAnt = RS.faturamentoAnterior ? (RS.faturamento - RS.faturamentoAnterior) / RS.faturamentoAnterior : null;
+  return `<div class="resumo">
+    ${cab}
+    <div class="rkpis">
+      <div class="rkpi"><small>Faturamento</small><b>${brl(RS.faturamento)}</b>${varAnt != null ? `<span class="${varAnt >= 0 ? "sobe" : "desce"}">${varAnt >= 0 ? "▲" : "▼"} ${pct(Math.abs(varAnt))} sobre ${esc(MESES[(m + 11) % 12])}</span>` : ""}</div>
+      <div class="rkpi"><small>Impostos do mês</small><b>${brl(RS.impostos || 0)}</b><span>${RS.aliquotaTotal != null ? pct(RS.aliquotaTotal) + " do faturamento" : ""}${RS.inss ? " · DAS + INSS" + (RS.fgts ? " + FGTS" : "") : ""}</span></div>
+      <div class="rkpi"><small>Alíquota efetiva do Simples</small><b>${RS.aliquotaSimples != null ? pct(RS.aliquotaSimples) : "—"}</b><span>DAS ${brl(RS.das || 0)} sobre o faturamento</span></div>
+      <div class="rkpi"><small>${RS.lucro != null ? "Lucro do mês" : "Faturamento no ano"}</small><b>${RS.lucro != null ? brl(RS.lucro) : brl(RS.faturamentoAno || 0)}</b><span>${RS.lucro != null && RS.lucroAno != null ? "no ano: " + brl(RS.lucroAno) : RS.lucro != null ? "" : "de janeiro até " + esc(MESES[m])}</span></div>
+    </div>
+  </div>`;
+}
+function telaInicio() {
+  const comp = compAtualSel();
+  if (A && !A.erro && RSC[comp] === undefined && !(RSC._padrao && RSC._padrao.comp === comp)) { RSC[comp] = null; buscarResumo(comp === compAnterior() ? "" : comp); }
+  const todasMes = A && !A.erro ? (A.guias || []).filter(g => g.comp === comp) : [];
+  const guiasMes = todasMes.filter(g => !guiaPaga(g) && !informado(g));
+  const pagasMes = todasMes.filter(g => guiaPaga(g));
+  const informadasMes = todasMes.filter(g => !guiaPaga(g) && informado(g));
+  // falta documento se o escritório ainda não marcou "Documentos" e não há extrato da competência na pasta
+  const temExtrato = A && !A.erro && (A.extratos || []).some(f => f.comp === comp);
+  const pend = (R.pendentes || []).includes("docs") && !temExtrato;
+  const boleto = A && !A.erro && !R.honorario?.pagoMes ? (A.honorarios || []).find(b => b.comp === compAtual() && !b.fechamento) : null;
+  const fech = R.fechamento || {};
+  const boletoFech = A && !A.erro && hoje.getMonth() === 11 && fech.valor && !fech.pago ? (A.honorarios || []).find(b => b.fechamento && String(b.comp).endsWith(String(hoje.getFullYear()))) : null;
+  const novidades = A && !A.erro ? [
+    ...(A.relatorios || []).filter(f => f.comp === comp),
+    ...(A.folha || []).filter(f => f.comp === comp),
+    ...(A.certidoes || []).slice(0, 1)
+  ] : [];
+  const nome = (R.empresa || "").split(" ").slice(0, 2).join(" ");
+  const mesNome = MESES[Number(comp.slice(0, 2)) - 1];
+  const ehAtual = comp === compAnterior();
+  const frase = !todasMes.length ? `As guias de ${mesNome} aparecem aqui assim que ficarem prontas.` : guiasMes.length ? `As guias de ${mesNome} já estão disponíveis.` : informadasMes.length && !pagasMes.length ? `Recebemos o seu aviso de pagamento das guias de ${mesNome}.` : `As guias de ${mesNome} estão pagas. Está tudo em dia.`;
+  return `
+  <div class="hello">
+    <div><h1>Olá, ${esc(nome)} 👋</h1><p>${esc(frase)}${pend ? " Falta o extrato bancário para fecharmos o mês." : ""}</p></div>
+    <div class="sit">
+      <div><small>Guias de ${esc(mesNome)}</small><b style="color:${todasMes.length && !guiasMes.length ? "var(--sage-light)" : "#fff"}">${A ? (!todasMes.length ? "em preparo" : !guiasMes.length ? (pagasMes.length ? "pagas" : "pagamento informado") : guiasMes.length + " a pagar") : "…"}</b></div>
+      <div><small>Pendente com você</small><b style="color:${pend ? "#E0A276" : "var(--sage-light)"}">${pend ? "1 documento" : "nada"}</b></div>
+      <div><small>Honorário</small><b style="color:${R.honorario?.pagoMes ? "var(--sage-light)" : "#fff"}">${R.honorario?.pagoMes ? "em dia" : "vence dia " + esc(R.honorario?.vencDia || 10)}</b></div>
+    </div>
+  </div>
+  ${blocoResumo(comp)}
+  <div class="sec-t"><h2>Guias de ${esc(mesNome)}</h2><button class="btn btn-line btn-sm" data-ir="gui">Ver histórico</button></div>
+  ${informadasMes.length ? `<div class="pagas" style="background:var(--paper-2);color:var(--ink-dim);margin-bottom:12px">${ic("i-check")}<span>${informadasMes.map(g => esc(g.rotulo)).join(" e ")}: pagamento informado por você em ${esc(new Date(informado(informadasMes[0])).toLocaleDateString("pt-BR"))}. Obrigado!</span></div>` : ""}
+  ${A ? (A.erro ? estado() : guiasMes.length ? `<div class="guias">${guiasMes.map(cardGuia).join("")}</div>` : pagasMes.length ? `<div class="pagas">${ic("i-check")}<span>Guias de ${esc(mesNome)} pagas${(R.guiasPagas || []).includes(comp) ? " (confirmado pela Kagio)" : certidaoQuita(pagasMes[0]) ? " (confirmado pela certidão negativa de " + esc(certidaoQuita(pagasMes[0]).emissao) + ")" : ""}. Nada a pagar agora.</span></div>` : `<div class="panel"><div class="vazio">${ehAtual ? `As guias da competência ${esc(comp.replace("-", "/"))} ainda não estão aqui. Assim que ficarem prontas, aparecem nesta tela.` : `As guias de ${esc(comp.replace("-", "/"))} não estão na sua pasta.`}</div></div>`) : estado()}
+  <div class="cols2">
+    <div class="panel"><div class="panel-h"><h3>O que falta você mandar</h3></div>
+      ${pend ? `<ul class="list"><li><div class="fl"><div class="fi" style="color:var(--amber)">${ic("i-bank")}</div><div>Extrato bancário e documentos do mês<small>conta da empresa</small></div></div><button class="btn btn-teal btn-sm" data-ir="env">Enviar</button></li></ul>` : `<div class="vazio">Tudo certo por aqui. Obrigado!</div>`}</div>
+    <div class="panel"><div class="panel-h"><h3>Chegou este mês</h3></div>
+      ${A ? (A.erro ? estado() : (boleto || boletoFech || novidades.length) ? `<ul class="list">${boleto ? `<li><div class="fl"><div class="fi" style="color:var(--amber)">${ic("i-boleto")}</div><div>Boleto do honorário · ${esc(MESES[hoje.getMonth()])}<small>${R.honorario?.valor ? brl(R.honorario.valor) + " · " : ""}vence dia ${esc(R.honorario?.vencDia || 10)}</small></div></div><button class="btn btn-teal btn-sm" data-abrir="${esc(boleto.id)}">Baixar boleto</button></li>` : ""}${boletoFech ? `<li><div class="fl"><div class="fi" style="color:var(--amber)">${ic("i-boleto")}</div><div>Honorário de fechamento ${hoje.getFullYear()}<small>${brl(fech.valor)}${fech.venc ? " · vence " + esc(fech.venc) : ""}</small></div></div><button class="btn btn-teal btn-sm" data-abrir="${esc(boletoFech.id)}">Baixar boleto</button></li>` : ""}${novidades.map(f => item(f)).join("")}</ul>` : `<div class="vazio">Nada novo por enquanto.</div>`) : estado()}</div>
+  </div>
+  <div class="lock">${ic("i-lock")}Somente a sua empresa acessa esta página. Os arquivos ficam no Google Drive do escritório e são entregues um a um, conferindo o seu acesso.</div>`;
+}
+/* ---------- filtros (busca, competência/ano e departamento) ---------- */
+const F = { gui: { q: "", per: "", dep: "" }, dec: { q: "", per: "", dep: "" }, fol: { q: "", per: "" }, con: { q: "", per: "" } };
+const anoDe = (f) => (f.comp ? f.comp.slice(3) : ((f.nome.match(/20\d{2}/) || [""])[0] || f.ano || (f.criado || "").slice(0, 4)));
+const semAcento = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let LISTA = null; // função que desenha a lista da tela atual
+function barraFiltro(id, { periodos = [], rotuloPer = "Competência", deps = null, busca = "Buscar pelo nome do arquivo" } = {}) {
+  const f = F[id];
+  return `<div class="filtros" data-filtro="${id}">
+    <input type="search" data-f="q" placeholder="${esc(busca)}" value="${esc(f.q)}">
+    ${periodos.length ? `<select data-f="per"><option value="">${esc(rotuloPer)}: todas</option>${periodos.map(p => `<option value="${esc(p.v)}" ${f.per === p.v ? "selected" : ""}>${esc(p.t)}</option>`).join("")}</select>` : ""}
+    ${deps ? `<div class="chips-f">${deps.map(d => `<button data-dep="${esc(d.v)}" class="${f.dep === d.v ? "on" : ""}">${esc(d.t)}</button>`).join("")}</div>` : ""}
+  </div>`;
+}
+function filtrar(id, arr, campoDep) {
+  const f = F[id], q = semAcento(f.q);
+  return (arr || []).filter(x => (!q || semAcento(x.nome + " " + (x.rotulo || "") + " " + (x.sub || "")).includes(q))
+    && (!f.per || (f.per.length === 4 ? anoDe(x) === f.per : x.comp === f.per))
+    && (!f.dep || !campoDep || campoDep(x) === f.dep));
+}
+const competencias = (arr) => [...new Set((arr || []).map(x => x.comp).filter(Boolean))].sort((a, b) => ordComp(b) - ordComp(a)).map(c => ({ v: c, t: nomeMes(c) }));
+const anos = (arr) => [...new Set((arr || []).map(anoDe).filter(Boolean))].sort().reverse().map(a => ({ v: a, t: a }));
+const telaComFiltro = (cab, id, opcoes, desenhaLista, nota = "") => {
+  LISTA = desenhaLista;
+  return `${cab}<div class="panel">${A && !A.erro ? barraFiltro(id, opcoes) + `<div id="lista">${desenhaLista()}</div>` : estado()}</div>${nota}`;
+};
+const depGuia = (g) => /DAS|Simples/i.test(g.rotulo || "") ? "fiscal" : "pessoal";
+const depDecl = (d) => /PESSOAL/i.test(d.sub || "") ? "pessoal" : "fiscal";
+
+function telaGuias() {
+  const guias = (A && A.guias) || [];
+  return telaComFiltro(`<div class="top"><div><h1>Guias</h1><div class="meta">Guias de impostos por competência, desde o início</div></div></div>`, "gui",
+    { periodos: competencias(guias), deps: [{ v: "", t: "Todas" }, { v: "fiscal", t: "Fiscal (DAS)" }, { v: "pessoal", t: "Pessoal (INSS/FGTS)" }] },
+    () => {
+      const l = filtrar("gui", guias, depGuia).map(g => ({ ...g, sub: g.rotulo + (g.valor != null ? " · " + brl(g.valor) : "") + (g.venc ? " · vence " + g.venc : "") + (guiaPaga(g) ? " · paga" : informado(g) ? " · pagamento informado" : "") }));
+      return l.length ? porMes(l).map(gr => `<div class="grupo">${esc(nomeMes(gr.comp))}</div><ul class="list">${gr.itens.map(f => item(f, f.linha ? `<button class="btn btn-line btn-sm" data-copiar="${esc(f.linha)}">Copiar código</button>` : "")).join("")}</ul>`).join("") : `<div class="vazio">Nenhuma guia com esse filtro.</div>`;
+    }, `<p class="note">Valor e vencimento são lidos da própria guia. Na dúvida, vale o que está no PDF.</p>`);
+}
+function telaDeclaracoes() {
+  const dec = (A && A.declaracoes) || [];
+  return telaComFiltro(`<div class="top"><div><h1>Declarações</h1><div class="meta">Declarações e recibos entregues pela Kagio (Simples Nacional, DCTFWeb e outras)</div></div></div>`, "dec",
+    { periodos: anos(dec), rotuloPer: "Ano", deps: [{ v: "", t: "Todas" }, { v: "fiscal", t: "Fiscal" }, { v: "pessoal", t: "Pessoal" }] },
+    () => {
+      const l = filtrar("dec", dec, depDecl).map(d => ({ ...d, sub: depDecl(d) === "pessoal" ? "Pessoal" : "Fiscal" }));
+      return l.length ? porMes(l).map(gr => `<div class="grupo">${esc(nomeMes(gr.comp))}</div><ul class="list">${gr.itens.map(f => item(f)).join("")}</ul>`).join("") : `<div class="vazio">Nenhuma declaração com esse filtro.</div>`;
+    });
+}
+function telaFolha() {
+  const fol = (A && A.folha) || [];
+  return telaComFiltro(`<div class="top"><div><h1>Folha e pró-labore</h1><div class="meta">Holerites, recibos de pró-labore e resumos da folha</div></div></div>`, "fol",
+    { periodos: competencias(fol) },
+    () => { const l = filtrar("fol", fol); return l.length ? porMes(l).map(gr => `<div class="grupo">${esc(nomeMes(gr.comp))}</div><ul class="list">${gr.itens.map(f => item(f)).join("")}</ul>`).join("") : `<div class="vazio">Nenhum documento com esse filtro.</div>`; });
+}
+function telaContabil() {
+  const con = (A && A.contabil) || [];
+  return telaComFiltro(`<div class="top"><div><h1>Contábil</h1><div class="meta">Demonstrações contábeis anuais (balanço, DRE, balancete) por ano</div></div></div>`, "con",
+    { periodos: anos(con), rotuloPer: "Ano" },
+    () => {
+      const l = filtrar("con", con);
+      if (!l.length) return `<div class="vazio">As demonstrações contábeis aparecem aqui depois do fechamento de cada ano.</div>`;
+      const g = {}; l.forEach(f => (g[anoDe(f) || "Outros"] ||= []).push(f));
+      return Object.keys(g).sort().reverse().map(a => `<div class="grupo">${esc(a)}</div><ul class="list">${g[a].map(f => item(f)).join("")}</ul>`).join("");
+    });
+}
+// certidões: só a mais recente de cada tipo; o histórico fica escondido
+function tipoCertidao(n) {
+  const t = semAcento(n);
+  if (/trabalh|cndt/.test(t)) return "Trabalhista";
+  if (/fgts|crf/.test(t)) return "FGTS";
+  if (/estadual|sefaz/.test(t)) return "Estadual";
+  if (/municip/.test(t)) return "Municipal";
+  if (/relat/.test(t)) return "Relatório de situação fiscal";
+  if (/federal|cpend|cnd/.test(t)) return "Federal";
+  return "Outras";
+}
+let verHistCert = false;
+function blocoCertidoes() {
+  const todas = (A && A.certidoes) || [];
+  const vistos = new Set(), ultimas = [];
+  todas.forEach(f => { const t = tipoCertidao(f.nome); if (!vistos.has(t)) { vistos.add(t); ultimas.push({ ...f, sub: t + (f.validade ? " · válida até " + f.validade : f.comp ? " · " + nomeMes(f.comp) : "") + (f.positiva ? " · positiva com efeito de negativa" : "") }); } });
+  const resto = todas.filter(f => !ultimas.some(u => u.id === f.id));
+  return `${ultimas.length ? `<ul class="list">${ultimas.map(f => item(f)).join("")}</ul>` : `<div class="vazio">Nenhuma certidão por aqui ainda.</div>`}
+    ${resto.length ? (verHistCert ? `<div class="grupo">Certidões anteriores</div><ul class="list">${resto.map(f => item(f)).join("")}</ul><button class="mais" data-hist-cert>Esconder anteriores</button>` : `<button class="mais" data-hist-cert>Ver certidões anteriores (${resto.length})</button>`) : ""}`;
+}
+function telaRelatorios() {
+  return `<div class="top"><div><h1>Relatórios</h1><div class="meta">O resumo mensal preparado pela Kagio e os relatórios avulsos</div></div></div>
+  <div class="panel"><div class="panel-h"><h3>Relatórios mensais</h3></div>${A && !A.erro ? lista(A.relatorios, "O primeiro relatório aparece aqui assim que ficar pronto.") : estado()}</div>
+  <div class="panel" style="margin-top:20px"><div class="panel-h"><h3>Faturamento fiscal e outros relatórios</h3></div>${A && !A.erro ? lista(A.faturamento, "Quando você pedir um relatório de faturamento (para banco, por exemplo), ele aparece aqui.") : estado()}</div>`;
+}
+function telaEmpresa() {
+  return `<div class="top"><div><h1>Minha empresa</h1><div class="meta">${esc(R.empresa)}${R.cnpj ? " · CNPJ " + esc(R.cnpj) : ""} · Simples Nacional</div></div></div>
+  <div class="cols2" style="margin-top:0">
+    <div class="panel"><div class="panel-h"><h3>Documentos da empresa</h3></div>${A && !A.erro ? lista(A.legal, "Nenhum documento por aqui ainda.") : estado()}</div>
+    <div class="panel"><div class="panel-h"><h3>Certidões</h3></div>${A && !A.erro ? blocoCertidoes() : estado()}</div>
+  </div>
+  <div class="panel" style="margin-top:20px"><div class="panel-h"><h3>Contrato com a Kagio</h3></div>${A && !A.erro ? lista(A.contrato, "O contrato aparece aqui em breve.") : estado()}</div>
+`;
+}
+function telaHonorarios() {
+  const h = R.honorario || {};
+  const atual = A && !A.erro ? (A.honorarios || []).find(b => b.comp === compAtual() && !b.fechamento) : null;
+  const f = R.fechamento || {};
+  const bFech = A && !A.erro ? (A.honorarios || []).find(b => b.fechamento && String(b.comp).endsWith(String(hoje.getFullYear()))) : null;
+  return `<div class="top"><div><h1>Honorários</h1><div class="meta">Vencimento todo dia ${esc(h.vencDia || 10)} · o boleto aparece aqui assim que é emitido</div></div></div>
+  <div class="panel"><ul class="list">
+    <li><div class="fl"><div class="fi" style="color:${h.pagoMes ? "var(--green)" : "var(--amber)"}">${ic(h.pagoMes ? "i-check" : "i-boleto")}</div><div>${esc(cap(MESES[hoje.getMonth()]))}/${hoje.getFullYear()}${h.valor ? " · " + brl(h.valor) : ""}<small>vence dia ${esc(h.vencDia || 10)}</small></div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">${h.pagoMes ? `<span class="tag t-grn">pago</span>` : `<span class="tag t-amb">em aberto</span>${atual ? `<button class="btn btn-teal btn-sm" data-abrir="${esc(atual.id)}">Baixar boleto</button>` : ""}`}</div></li>
+    ${f.valor && (hoje.getMonth() >= 10) ? `<li><div class="fl"><div class="fi" style="color:${f.pago ? "var(--green)" : "var(--amber)"}">${ic(f.pago ? "i-check" : "i-boleto")}</div><div>Honorário de fechamento ${hoje.getFullYear()} · ${brl(f.valor)}<small>conforme o contrato${f.venc ? " · vence " + esc(f.venc) : ""}</small></div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">${f.pago ? `<span class="tag t-grn">pago</span>` : `<span class="tag t-amb">${hoje.getMonth() === 11 ? "em aberto" : "em dezembro"}</span>${bFech ? `<button class="btn btn-teal btn-sm" data-abrir="${esc(bFech.id)}">Baixar boleto</button>` : ""}`}</div></li>` : ""}
+  </ul>
+  ${A && !A.erro && (A.honorarios || []).filter(b => b.comp !== compAtual()).length ? `<div class="grupo">Boletos anteriores</div><ul class="list">${A.honorarios.filter(b => b.comp !== compAtual()).map(f => item(f)).join("")}</ul>` : ""}</div>`;
+}
+function telaEnviar() {
+  const meses = [0, 1, 2].map(i => { const d = new Date(hoje.getFullYear(), hoje.getMonth() - 1 - i, 1); return String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); });
+  return `<div class="top"><div><h1>Enviar documentos</h1><div class="meta">O arquivo vai direto para a pasta da sua empresa no escritório</div></div></div>
+  <div class="panel">
+    <div style="padding:22px 22px 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:620px">
+      <div class="field"><label>Tipo de documento</label><select id="e-tipo"><option value="extrato">Extrato bancário</option><option value="notas">Notas fiscais</option><option value="funcionario">Documento de funcionário</option><option value="outro">Outro</option></select></div>
+      <div class="field"><label>Mês de referência</label><select id="e-mes">${meses.map(m => `<option value="${m}">${esc(nomeMes(m))}</option>`).join("")}</select></div>
+    </div>
+    <label class="drop" id="drop"><input type="file" id="e-arq" multiple accept=".pdf,.ofx,.xml,.csv,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.txt"><svg class="i"><use href="/assets/icones.svg#i-upload"/></svg><b>Arraste o arquivo aqui ou clique para escolher</b><small>PDF, OFX, XML, CSV, Excel, foto ou ZIP · até 15 MB por arquivo</small></label>
+    <div id="e-msg" style="padding:0 22px 18px"></div>
+    ${A && !A.erro && (A.extratos || []).length ? `<div class="grupo">Extratos já na pasta</div><ul class="list">${A.extratos.slice(0, 6).map(f => item(f)).join("")}</ul>` : ""}
+  </div>`;
+}
+
+/* ---------------- ações ---------------- */
+function ligar() {
+  document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { tela = b.dataset.ir; desenhar(); scrollTo(0, 0); });
+  document.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrir(b));
+  const cs = document.querySelector("[data-comp-sel]"); if (cs) cs.onchange = () => escolherComp(cs.value);
+  document.querySelectorAll("[data-paguei]").forEach(b => b.onclick = () => jaPaguei(b));
+  const hc = document.querySelector("[data-hist-cert]"); if (hc) hc.onclick = () => { verHistCert = !verHistCert; desenhar(); };
+  const bar = document.querySelector("[data-filtro]");
+  if (bar) {
+    const id = bar.dataset.filtro;
+    const atualizar = () => { const l = $("lista"); if (l && LISTA) { l.innerHTML = LISTA(); ligarLista(); } };
+    bar.querySelectorAll("[data-f]").forEach(el => el.addEventListener("input", () => { F[id][el.dataset.f] = el.value; atualizar(); }));
+    bar.querySelectorAll("[data-dep]").forEach(b => b.onclick = () => { F[id].dep = b.dataset.dep; bar.querySelectorAll("[data-dep]").forEach(x => x.classList.toggle("on", x === b)); atualizar(); });
+  }
+  ligarLista();
+}
+function ligarLista() {
+  document.querySelectorAll("#lista [data-abrir]").forEach(b => b.onclick = () => abrir(b));
+  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copiar.replace(/\s/g, "")); toast("Código copiado. É só colar no app do banco."); }
+    catch (e) { prompt("Copie o código:", b.dataset.copiar.replace(/\s/g, "")); }
+  });
+  const drop = $("drop");
+  if (drop) {
+    $("e-arq").onchange = (e) => enviar([...e.target.files]);
+    ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("arrastando"); }));
+    ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("arrastando"); }));
+    drop.addEventListener("drop", (e) => enviar([...e.dataTransfer.files]));
+  }
+}
+async function abrir(b) {
+  const t = b.textContent; b.disabled = true; b.textContent = "Abrindo…";
+  try {
+    const r = await ponte("Portal", "abrir", { fileId: b.dataset.abrir }, await U.getIdToken());
+    const bin = atob(r.base64); const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: r.tipo }));
+    const a = document.createElement("a"); a.href = url; a.download = r.nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  } catch (e) { toast(e.message || "Não deu para abrir o arquivo agora."); }
+  finally { b.disabled = false; b.textContent = t; }
+}
+const PERMITIDOS = /\.(pdf|ofx|xml|csv|xls|xlsx|jpe?g|png|zip|txt)$/i;
+async function enviar(arquivos) {
+  const msg = $("e-msg");
+  if (!arquivos.length) return;
+  const tipo = $("e-tipo").value, mes = $("e-mes").value;
+  for (const f of arquivos) {
+    if (!PERMITIDOS.test(f.name)) { msg.innerHTML = `<div class="msg erro">"${esc(f.name)}" não é um tipo de arquivo aceito.</div>`; continue; }
+    if (f.size > 15 * 1024 * 1024) { msg.innerHTML = `<div class="msg erro">"${esc(f.name)}" passa de 15 MB. Mande pelo WhatsApp ou divida o arquivo.</div>`; continue; }
+    msg.innerHTML = `<div class="carregando" style="padding:0">Enviando ${esc(f.name)}…</div>`;
+    try {
+      const base64 = await new Promise((ok, falha) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = falha; r.readAsDataURL(f); });
+      const r = await ponte("Portal", "enviar", { tipo, mes, nome: f.name, mime: f.type || "application/octet-stream", base64 }, await U.getIdToken());
+      msg.innerHTML = `<div class="msg ok">Recebemos <b>${esc(r.nome)}</b>. Obrigado!</div>`;
+      setTimeout(carregarArquivos, 500);
+    } catch (e) { msg.innerHTML = `<div class="msg erro">Não deu para enviar "${esc(f.name)}": ${esc(e.message || "tente de novo")}.</div>`; }
+  }
+  $("e-arq").value = "";
+}
+</script>
+</body>
+</html>

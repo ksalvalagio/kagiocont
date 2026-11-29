@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /escritorio/
+Disallow: /cliente/
+
+Sitemap: https://kagiocont.com.br/sitemap.xml

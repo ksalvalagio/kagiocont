@@ -40,6 +40,8 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 @media(min-width:980px){.app{grid-template-columns:248px 1fr}}
 .side{background:var(--navy);color:var(--on-dark);padding:26px 14px;display:flex;flex-direction:column;gap:2px}
 @media(max-width:979px){.side{flex-direction:row;overflow-x:auto;padding:10px;gap:4px}.side .logo,.side .who,.side .grp{display:none}}
+/* menu lateral fixo: não rola junto com a página; o rodapé (quem está logado, Sair) fica sempre visível */
+@media(min-width:980px){.side{position:sticky;top:0;height:100vh;overflow-y:auto;align-self:start;box-sizing:border-box}}
 .side .logo{padding:0 12px 28px}
 .side .grp{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,241,242,.38);padding:18px 12px 8px}
 .side a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;font-size:.86rem;text-decoration:none;color:var(--on-dark-dim);white-space:nowrap;cursor:pointer}

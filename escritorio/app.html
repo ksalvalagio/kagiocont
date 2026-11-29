@@ -17,7 +17,7 @@
   /* tarefas do mês: selo com data no lugar do quadradinho */
   /* tarefas do mês: visual sóbrio, sem cores de fundo */
   .app table.ctl.setor{min-width:900px;width:100%}
-  .app .ctl.setor th:first-child{width:250px}
+  .app .ctl.setor th:first-child{width:350px}
   .app .ctl.setor th:not(:first-child){white-space:normal}
   .ctl-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
   .ctl-dica{font-size:.8rem;color:var(--ink-dim);font-weight:500}
@@ -26,8 +26,11 @@
   .ctl-hist{margin-bottom:22px}
   .ctl-hist .legend{border-top:0}
   .app .ctl th{padding:16px 6px}
-  .app .ctl td{padding:8px 4px;height:64px}
-  .app .ctl td:first-child{padding:12px 14px 12px 22px}
+  .app .ctl td{padding:6px 4px;height:72px;box-sizing:border-box}
+  .app .ctl td:first-child{padding:0 14px 0 22px}
+  .app .ctl tr{height:72px}
+  .app .ctl td:first-child .lnk,.app .ctl td:first-child small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app .ctl td:first-child .lnk b{display:inline}
   .app .ctl td+td,.app .ctl th+th{border-left:1px solid var(--line)}
   .app .ctl td:first-child,.app .ctl th:first-child{border-right:1px solid var(--line-2)}
   .app .ctl tr:hover td{background:#fff}
@@ -416,7 +419,7 @@ function quadroSetor(s, emp, st) {
     });
     const cls = (S.filtro === "pendentes" && !temPend) || (S.filtro === "atrasadas" && !temLate) || (S.filtro === "func" && !e.funcionarios) ? "oculta" : "";
     if (!cls) visiveis++;
-    linhas += `<tr class="${cls}"><td><button class="lnk" data-ficha="${e.id}"><b>${esc(e.nome)}</b></button><small>${esc(resumoEmp(e, true))}</small></td>${tds}</tr>`;
+    linhas += `<tr class="${cls}"><td><button class="lnk" data-ficha="${e.id}" title="${esc(e.nome)}"><b>${esc(e.nome)}</b></button><small>${esc(resumoEmp(e, true))}</small></td>${tds}</tr>`;
   });
   if (!visiveis) return "";
   const cab = `<tr><th>Empresa</th>${cols.map(o => {

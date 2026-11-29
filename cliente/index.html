@@ -25,6 +25,51 @@
   .entrada .rodape{margin-top:22px;font-size:.85rem}
   .entrada .rodape a{color:var(--teal-deep);text-decoration:none;font-weight:600}
   /* área */
+  .btn-red{background:var(--red-soft);color:var(--red)}
+  .cal-c{display:grid;gap:18px;padding:18px 22px 20px}
+  @media(min-width:900px){.cal-c{grid-template-columns:300px 1fr;align-items:start}}
+  .cal-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .cal-m{text-align:center;padding:12px 0;border-radius:10px;font-size:.9rem;font-weight:600;background:var(--paper-2);color:var(--ink-dim);border:2px solid transparent}
+  .cal-m.venc{background:var(--red-soft);color:var(--red)}
+  .cal-m.aberta{background:#FBF1D9;color:#A16207}
+  .cal-m.hoje{border-color:var(--navy)}
+  .cal-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.78rem;color:var(--ink-dim)}
+  .cal-leg span{display:flex;align-items:center;gap:6px}
+  .cal-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#C9D1DC;flex:none}
+  .cal-dot.venc{background:var(--red)}.cal-dot.aberta{background:#D9A21B}
+  .cal-l .list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cal-i{flex-wrap:wrap;gap:10px}
+  .cal-t{display:flex;gap:12px;align-items:flex-start;min-width:0;flex:1 1 220px}
+  .cal-t .cal-dot{margin-top:7px}
+  .cal-t b{display:block}
+  .cal-a{display:flex;gap:8px;flex-wrap:wrap}
+  .gd{padding:22px}
+  .gd-g{display:grid;gap:14px 22px}
+  @media(min-width:700px){.gd-g{grid-template-columns:1fr 1fr}}
+  .gd-c small,.gd-doc small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:4px}
+  .gd-c div{background:var(--paper-2);border-radius:10px;padding:10px 12px;font-weight:600;word-break:break-word}
+  .gd-full{grid-column:1/-1}
+  .gd-cod{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:ui-monospace,monospace;font-size:.85rem}
+  .gd-doc{margin-top:18px}
+  .gd-doc .btn{gap:8px}
+  .gd-ct{margin-top:18px;display:grid;gap:8px}
+  .gd-ct label{font-weight:700;font-size:.9rem}
+  .gd-ct textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);resize:vertical}
+  .gd-ct .btn{justify-self:start}
+  .gd-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  @media(max-width:600px){.gd-acts .btn{flex:1 1 100%;justify-content:center}}
+  .mp{position:relative}
+  .mp-btn{width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;color:var(--ink)}
+  .mp-btn svg{width:18px;height:18px;color:var(--ink-dim)}
+  .mp-pop{margin-top:6px;background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 14px 34px rgba(17,24,39,.16);padding:12px;max-width:340px}
+  .mp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .mp-h b{font-size:1rem}
+  .mp-h button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+  .mp-h button:disabled{opacity:.35;cursor:default}
+  .mp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mp-g button{padding:10px 0;border-radius:10px;border:1px solid transparent;background:var(--paper-2);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink)}
+  .mp-g button.hoje{border-color:var(--teal)}
+  .mp-g button.sel{background:var(--navy);color:#fff}
   .side .mob-mais,.side a .tc{display:none}
   @media(max-width:979px){
     .side{position:fixed;left:0;right:0;bottom:0;z-index:62;overflow:visible;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;align-items:stretch;justify-content:space-around;border-top:1px solid rgba(238,241,242,.1);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
@@ -47,6 +92,12 @@
     .mais-who button{background:none;border:1px solid var(--line-2);border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
   }
   @media(min-width:980px){.mais-sheet{display:none !important}}
+  @media(max-width:700px){
+    .hello .sit{flex-direction:column;flex-wrap:nowrap}
+    .hello .sit div{flex:none;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .hello .sit div b{margin-top:0;text-align:right}
+    .filtros input,.filtros select{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
+  }
   .side .who button{background:none;border:0;color:var(--teal-mid);font:inherit;font-weight:700;padding:0;cursor:pointer;margin-top:6px}
   .vazio{padding:24px 22px;color:var(--ink-dimmer);font-size:.92rem}
   .carregando{padding:20px 22px;color:var(--ink-dimmer);font-size:.9rem}
@@ -291,25 +342,34 @@ async function buscarResumo(comp) {
   } catch (e) { console.error("resumo", e); RSC[alvo] = RSC[alvo] || { comp: alvo, erro: true }; desenhar(); }
 }
 function escolherComp(c) { compSel = c; if (!RSC[c]) { RSC[c] = null; buscarResumo(c); } desenhar(); }
-// guia paga: já venceu e existe certidão negativa (federal; FGTS para o FGTS) emitida depois do vencimento
 const dataDe = (s) => { const m = String(s || "").match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; };
 function vencData(g) { if (g.venc) return dataDe(g.venc); return vencimentoPadrao(g.comp, g.rotulo); }
-function certidaoQuita(g) {
-  const fgts = /FGTS/i.test(g.rotulo || "");
-  const v = vencData(g); if (!v) return null;
-  return ((A && A.certidoes) || []).find(c => !c.positiva && c.emissao && dataDe(c.emissao) >= v && (fgts ? /fgts|crf/i.test(c.nome) : /federal|cnd/i.test(c.nome) && !/fgts|crf|estadual|sefaz|municip|trabalh|relat/i.test(c.nome)));
-}
 const informado = (g) => (R && R.informados || {})[g.id];
 async function jaPaguei(b) {
-  b.disabled = true; b.textContent = "Enviando…";
+  const desfazer = b.dataset.desfazer === "1";
+  if (desfazer && !confirm("Desmarcar o pagamento desta guia?")) return;
+  const texto = b.textContent; b.disabled = true; b.textContent = "Enviando…";
   try {
-    const r = await ponte("Portal", "informarPago", { fileId: b.dataset.paguei, comp: b.dataset.comp }, await U.getIdToken());
-    R.informados = { ...(R.informados || {}), [b.dataset.paguei]: r.informado };
-    toast("Obrigado! Avisamos a Kagio.");
+    const id = b.dataset.paguei;
+    const r = await ponte("Portal", "informarPago", { fileId: id, comp: b.dataset.comp, desfazer }, await U.getIdToken());
+    const inf = { ...(R.informados || {}) }; if (r.informado) inf[id] = r.informado; else delete inf[id];
+    R.informados = inf;
+    toast(desfazer ? "Pagamento desmarcado." : "Pagamento registrado. Obrigado!");
     desenhar();
-  } catch (e) { toast(e.message || "Não deu para avisar agora."); b.disabled = false; b.textContent = "Já paguei"; }
+  } catch (e) { toast(e.message || "Não deu para registrar agora."); b.disabled = false; b.textContent = texto; }
 }
-function guiaPaga(g) { if ((R && R.guiasPagas || []).includes(g.comp)) return true; const v = vencData(g); const h = new Date(); h.setHours(0, 0, 0, 0); return !!(v && v < h && certidaoQuita(g)); }
+// Guia paga = o cliente marcou "Pagamento realizado" ou a Kagio marcou "Guias pagas" no escritório.
+// As que venceram antes de o portal existir contam como em dia (o cliente não tinha onde marcar).
+const INICIO_PORTAL = new Date(2026, 11, 1);
+function guiaPaga(g) {
+  if ((R && R.guiasPagas || []).includes(g.comp)) return true;
+  if (informado(g)) return true;
+  const v = vencData(g); return !!(v && v < INICIO_PORTAL);
+}
+const hoje0 = () => { const h = new Date(); h.setHours(0, 0, 0, 0); return h; };
+function statusGuia(g) { if (guiaPaga(g)) return "ok"; const v = vencData(g); return v && v < hoje0() ? "venc" : "aberta"; }
+const dataLonga = (d) => d ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear() : "—";
+const dataHora = (s) => s ? new Date(s).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
 async function buscarValores() {
   if (!A || A.erro) return;
   const recentes = [...new Set((A.guias || []).map(g => g.comp))].sort((a, b) => ordComp(b) - ordComp(a)).slice(0, 2);
@@ -332,9 +392,9 @@ $("mais-fundo").addEventListener("click", () => { $("mais-sheet").hidden = true;
 
 function desenhar() {
   if (!R) return;
-  document.querySelectorAll("[data-c]").forEach(a => a.classList.toggle("on", a.dataset.c === tela));
+  document.querySelectorAll("[data-c]").forEach(a => a.classList.toggle("on", a.dataset.c === tela || (tela === "guia" && a.dataset.c === "gui")));
   $("b-mais").classList.toggle("on", NO_MAIS.includes(tela));
-  const t = { ini: telaInicio, gui: telaGuias, dec: telaDeclaracoes, fol: telaFolha, con: telaContabil, env: telaEnviar, emp: telaEmpresa, rel: telaRelatorios, hon: telaHonorarios }[tela] || telaInicio;
+  const t = { ini: telaInicio, gui: telaGuias, dec: telaDeclaracoes, fol: telaFolha, con: telaContabil, env: telaEnviar, emp: telaEmpresa, rel: telaRelatorios, hon: telaHonorarios, guia: telaGuia }[tela] || telaInicio;
   $("tela").innerHTML = t();
   ligar();
 }
@@ -354,10 +414,10 @@ const vencDe = (g) => { if (g.venc) return g.venc.slice(0, 5); const d = vencime
 function cardGuia(g) {
   const v = vencData(g); const h0 = new Date(); h0.setHours(0, 0, 0, 0);
   const venceu = v && v < h0;
-  return `<div class="guia"><div class="gh"><h4>${esc(g.rotulo)}</h4><span class="tag ${venceu ? "t-gray" : "t-amb"}" title="${venceu ? "O pagamento é confirmado pela próxima certidão negativa" : ""}">${venceu ? "venceu " + esc(vencDe(g)) + " · confirmando pagamento" : "vence " + esc(vencDe(g))}</span></div>
+  return `<div class="guia"><div class="gh"><h4>${esc(g.rotulo)}</h4><span class="tag ${venceu ? "t-red" : "t-amb"}">${venceu ? "venceu " + esc(vencDe(g)) : "vence " + esc(vencDe(g))}</span></div>
     <div class="val num">${g.valor != null ? esc(brl(g.valor)) : `<span style="font-size:1rem;color:var(--ink-dimmer);font-weight:600">${g.semValor ? "valor na guia" : "lendo o valor…"}</span>`}</div>
     <div class="ven">Competência ${esc(g.comp.replace("-", "/"))}</div>
-    <div class="acts"><button class="btn btn-teal btn-sm" data-abrir="${esc(g.id)}">Baixar PDF</button>${g.linha ? `<button class="btn btn-line btn-sm" data-copiar="${esc(g.linha)}">Copiar código</button>` : ""}<button class="btn btn-line btn-sm" data-paguei="${esc(g.id)}" data-comp="${esc(g.comp)}">Já paguei</button></div></div>`;
+    <div class="acts"><button class="btn btn-teal btn-sm" data-abrir="${esc(g.id)}">Baixar PDF</button>${g.linha ? `<button class="btn btn-line btn-sm" data-copiar="${esc(g.linha)}">Copiar código</button>` : ""}<button class="btn btn-line btn-sm" data-paguei="${esc(g.id)}" data-comp="${esc(g.comp)}">Pagamento realizado</button><button class="btn btn-line btn-sm" data-guia="${esc(g.id)}">Detalhes</button></div></div>`;
 }
 const pct = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 const curto = (v) => v >= 1000 ? (v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil" : String(Math.round(v));
@@ -388,9 +448,8 @@ function telaInicio() {
   const comp = compAtualSel();
   if (A && !A.erro && RSC[comp] === undefined && !(RSC._padrao && RSC._padrao.comp === comp)) { RSC[comp] = null; buscarResumo(comp === compAnterior() ? "" : comp); }
   const todasMes = A && !A.erro ? (A.guias || []).filter(g => g.comp === comp) : [];
-  const guiasMes = todasMes.filter(g => !guiaPaga(g) && !informado(g));
+  const guiasMes = todasMes.filter(g => !guiaPaga(g));
   const pagasMes = todasMes.filter(g => guiaPaga(g));
-  const informadasMes = todasMes.filter(g => !guiaPaga(g) && informado(g));
   // falta documento se o escritório ainda não marcou "Documentos" e não há extrato da competência na pasta
   const temExtrato = A && !A.erro && (A.extratos || []).some(f => f.comp === comp);
   const pend = (R.pendentes || []).includes("docs") && !temExtrato;
@@ -405,20 +464,19 @@ function telaInicio() {
   const nome = (R.empresa || "").split(" ").slice(0, 2).join(" ");
   const mesNome = MESES[Number(comp.slice(0, 2)) - 1];
   const ehAtual = comp === compAnterior();
-  const frase = !todasMes.length ? `As guias de ${mesNome} aparecem aqui assim que ficarem prontas.` : guiasMes.length ? `As guias de ${mesNome} já estão disponíveis.` : informadasMes.length && !pagasMes.length ? `Recebemos o seu aviso de pagamento das guias de ${mesNome}.` : `As guias de ${mesNome} estão pagas. Está tudo em dia.`;
+  const frase = !todasMes.length ? `As guias de ${mesNome} aparecem aqui assim que ficarem prontas.` : guiasMes.length ? `As guias de ${mesNome} já estão disponíveis.` : `As guias de ${mesNome} estão pagas. Está tudo em dia.`;
   return `
   <div class="hello">
     <div><h1>Olá, ${esc(nome)} 👋</h1><p>${esc(frase)}${pend ? " Falta o extrato bancário para fecharmos o mês." : ""}</p></div>
     <div class="sit">
-      <div><small>Guias de ${esc(mesNome)}</small><b style="color:${todasMes.length && !guiasMes.length ? "var(--sage-light)" : "#fff"}">${A ? (!todasMes.length ? "em preparo" : !guiasMes.length ? (pagasMes.length ? "pagas" : "pagamento informado") : guiasMes.length + " a pagar") : "…"}</b></div>
+      <div><small>Guias de ${esc(mesNome)}</small><b style="color:${todasMes.length && !guiasMes.length ? "var(--sage-light)" : "#fff"}">${A ? (!todasMes.length ? "em preparo" : !guiasMes.length ? "pagas" : guiasMes.length + " a pagar") : "…"}</b></div>
       <div><small>Pendente com você</small><b style="color:${pend ? "#E0A276" : "var(--sage-light)"}">${pend ? "1 documento" : "nada"}</b></div>
       <div><small>Honorário</small><b style="color:${R.honorario?.pagoMes ? "var(--sage-light)" : "#fff"}">${R.honorario?.pagoMes ? "em dia" : "vence dia " + esc(R.honorario?.vencDia || 10)}</b></div>
     </div>
   </div>
   ${blocoResumo(comp)}
   <div class="sec-t"><h2>Guias de ${esc(mesNome)}</h2><button class="btn btn-line btn-sm" data-ir="gui">Ver histórico</button></div>
-  ${informadasMes.length ? `<div class="pagas" style="background:var(--paper-2);color:var(--ink-dim);margin-bottom:12px">${ic("i-check")}<span>${informadasMes.map(g => esc(g.rotulo)).join(" e ")}: pagamento informado por você em ${esc(new Date(informado(informadasMes[0])).toLocaleDateString("pt-BR"))}. Obrigado!</span></div>` : ""}
-  ${A ? (A.erro ? estado() : guiasMes.length ? `<div class="guias">${guiasMes.map(cardGuia).join("")}</div>` : pagasMes.length ? `<div class="pagas">${ic("i-check")}<span>Guias de ${esc(mesNome)} pagas${(R.guiasPagas || []).includes(comp) ? " (confirmado pela Kagio)" : certidaoQuita(pagasMes[0]) ? " (confirmado pela certidão negativa de " + esc(certidaoQuita(pagasMes[0]).emissao) + ")" : ""}. Nada a pagar agora.</span></div>` : `<div class="panel"><div class="vazio">${ehAtual ? `As guias da competência ${esc(comp.replace("-", "/"))} ainda não estão aqui. Assim que ficarem prontas, aparecem nesta tela.` : `As guias de ${esc(comp.replace("-", "/"))} não estão na sua pasta.`}</div></div>`) : estado()}
+  ${A ? (A.erro ? estado() : guiasMes.length ? `<div class="guias">${guiasMes.map(cardGuia).join("")}</div>` : pagasMes.length ? `<div class="pagas">${ic("i-check")}<span>Guias de ${esc(mesNome)} pagas${(R.guiasPagas || []).includes(comp) ? " (confirmado pela Kagio)" : informado(pagasMes[0]) ? " (pagamento marcado por você em " + esc(new Date(informado(pagasMes[0])).toLocaleDateString("pt-BR")) + ")" : ""}. Nada a pagar agora.</span></div>` : `<div class="panel"><div class="vazio">${ehAtual ? `As guias da competência ${esc(comp.replace("-", "/"))} ainda não estão aqui. Assim que ficarem prontas, aparecem nesta tela.` : `As guias de ${esc(comp.replace("-", "/"))} não estão na sua pasta.`}</div></div>`) : estado()}
   <div class="cols2">
     <div class="panel"><div class="panel-h"><h3>O que falta você mandar</h3></div>
       ${pend ? `<ul class="list"><li><div class="fl"><div class="fi" style="color:var(--amber)">${ic("i-bank")}</div><div>Extrato bancário e documentos do mês<small>conta da empresa</small></div></div><button class="btn btn-teal btn-sm" data-ir="env">Enviar</button></li></ul>` : `<div class="vazio">Tudo certo por aqui. Obrigado!</div>`}</div>
@@ -455,13 +513,79 @@ const telaComFiltro = (cab, id, opcoes, desenhaLista, nota = "") => {
 const depGuia = (g) => /DAS|Simples/i.test(g.rotulo || "") ? "fiscal" : "pessoal";
 const depDecl = (d) => /PESSOAL/i.test(d.sub || "") ? "pessoal" : "fiscal";
 
+let CAL_ANO = null, GUIA_ID = null;
+function blocoCalendario() {
+  if (!A || A.erro) return "";
+  const comV = (A.guias || []).map(g => ({ g, v: vencData(g) })).filter(x => x.v);
+  const anosG = comV.map(x => x.v.getFullYear());
+  const minA = Math.min(hoje.getFullYear(), ...anosG), maxA = Math.max(hoje.getFullYear(), ...anosG);
+  if (CAL_ANO == null) CAL_ANO = hoje.getFullYear();
+  const meses = MESES.map((n, i) => {
+    const doMes = comV.filter(x => x.v.getFullYear() === CAL_ANO && x.v.getMonth() === i).map(x => statusGuia(x.g));
+    const st = doMes.includes("venc") ? "venc" : doMes.includes("aberta") ? "aberta" : "ok";
+    const ehHoje = CAL_ANO === hoje.getFullYear() && i === hoje.getMonth();
+    return `<div class="cal-m ${st} ${ehHoje ? "hoje" : ""}">${cap(n.slice(0, 3))}</div>`;
+  }).join("");
+  const abertas = comV.filter(x => statusGuia(x.g) !== "ok").sort((a, b) => a.v - b.v);
+  const linha = (x) => { const st = statusGuia(x.g); return `<li class="cal-i"><div class="cal-t"><span class="cal-dot ${st}"></span><div><b>${esc(x.g.rotulo)}</b><small>Competência ${esc(x.g.comp.replace("-", "/"))} · ${st === "venc" ? "venceu" : "vence"} ${esc(dataLonga(x.v))}${x.g.valor != null ? " · " + esc(brl(x.g.valor)) : ""}</small></div></div>
+    <div class="cal-a"><button class="btn btn-line btn-sm" data-guia="${esc(x.g.id)}">Abrir</button><button class="btn btn-teal btn-sm" data-paguei="${esc(x.g.id)}" data-comp="${esc(x.g.comp)}">Pagamento realizado</button></div></li>`; };
+  return `<div class="panel cal"><div class="panel-h"><h3>Calendário de tributos</h3></div>
+    <div class="cal-c">
+      <div class="cal-ano">
+        <div class="mp-h"><button type="button" data-cal-ano="-1" aria-label="Ano anterior" ${CAL_ANO <= minA ? "disabled" : ""}>‹</button><b>${CAL_ANO}</b><button type="button" data-cal-ano="1" aria-label="Próximo ano" ${CAL_ANO >= maxA ? "disabled" : ""}>›</button></div>
+        <div class="cal-g">${meses}</div>
+        <div class="cal-leg"><span><i class="cal-dot venc"></i>Vencido</span><span><i class="cal-dot aberta"></i>A vencer</span><span><i class="cal-dot ok"></i>Em dia</span></div>
+      </div>
+      <div class="cal-l">${abertas.length ? `<ul class="list">${abertas.map(linha).join("")}</ul>` : `<div class="vazio">Nenhuma guia em aberto. Está tudo em dia.</div>`}</div>
+    </div></div>`;
+}
+function telaGuia() {
+  const g = ((A && A.guias) || []).find(x => x.id === GUIA_ID);
+  const voltar = `<button class="btn btn-line" data-ir="gui">Voltar</button>`;
+  if (!g) return `<div class="top"><div><h1>Guia</h1></div></div><div class="panel"><div class="vazio">${A ? "Guia não encontrada." : "Carregando…"}</div></div><div style="margin-top:16px">${voltar}</div>`;
+  const lido = (R.lidos || {})[g.id], inf = informado(g), kagio = (R.guiasPagas || []).includes(g.comp), paga = guiaPaga(g), st = statusGuia(g);
+  const campo = (rot, val) => `<div class="gd-c"><small>${rot}</small><div>${val}</div></div>`;
+  const pago = !paga ? `<span class="tag ${st === "venc" ? "t-red" : "t-amb"}">Não</span>` : inf ? `Sim · marcado por você em ${esc(dataHora(inf))}` : kagio ? "Sim · confirmado pela Kagio" : "Sim";
+  return `<div class="top"><div><h1>${esc(g.rotulo)}</h1><div class="meta">Competência ${esc(g.comp.replace("-", "/"))}</div></div></div>
+  <div class="panel gd">
+    <div class="gd-g">
+      ${campo("Título", esc(g.nome.replace(/\.pdf$/i, "")))}
+      ${campo("Competência", esc(g.comp.replace("-", "/")))}
+      ${campo("Valor", g.valor != null ? esc(brl(g.valor)) : "ver no PDF")}
+      ${campo("Vencimento", esc(dataLonga(vencData(g))))}
+      ${campo("Enviada pela Kagio em", esc(dataHora(g.criado)))}
+      ${campo("Pago", pago)}
+      ${campo("Lido por", lido ? esc(lido.por) : "Ainda não foi aberta")}
+      ${campo("Lido em", lido ? esc(dataHora(lido.em)) : "—")}
+      ${g.linha ? `<div class="gd-c gd-full"><small>Código de barras</small><div class="gd-cod">${esc(g.linha)} <button class="btn btn-line btn-sm" data-copiar="${esc(g.linha)}">Copiar código</button></div></div>` : ""}
+    </div>
+    <div class="gd-doc"><small>Documento</small><button class="btn btn-teal" data-abrir="${esc(g.id)}">${ic("i-file")} Baixar a guia (PDF)</button></div>
+    <div class="gd-ct" id="ct-box" hidden>
+      <label for="ct-texto">O que precisa ser revisto nesta guia?</label>
+      <textarea id="ct-texto" rows="4" placeholder="Ex.: o valor não bate com o faturamento do mês"></textarea>
+      <button class="btn btn-teal btn-sm" data-ct-enviar data-id="${esc(g.id)}" data-comp="${esc(g.comp)}">Enviar para a Kagio</button>
+    </div>
+    <div class="gd-acts">${voltar}<button class="btn btn-red" data-contestar>Contestar documento</button>${!paga ? `<button class="btn btn-pri" data-paguei="${esc(g.id)}" data-comp="${esc(g.comp)}">Pagamento realizado</button>` : inf ? `<button class="btn btn-line" data-paguei="${esc(g.id)}" data-comp="${esc(g.comp)}" data-desfazer="1">Desmarcar pagamento</button>` : ""}</div>
+  </div>`;
+}
+async function contestar(b) {
+  const tx = $("ct-texto").value.trim();
+  if (!tx) { toast("Escreva o que precisa ser revisto."); return; }
+  b.disabled = true; b.textContent = "Enviando…";
+  try {
+    await ponte("Portal", "contestar", { fileId: b.dataset.id, comp: b.dataset.comp, texto: tx }, await U.getIdToken());
+    $("ct-texto").value = ""; $("ct-box").hidden = true;
+    toast("Enviado. A Kagio vai analisar e te responder.");
+  } catch (e) { toast(e.message || "Não deu para enviar agora."); }
+  finally { b.disabled = false; b.textContent = "Enviar para a Kagio"; }
+}
 function telaGuias() {
   const guias = (A && A.guias) || [];
-  return telaComFiltro(`<div class="top"><div><h1>Guias</h1><div class="meta">Guias de impostos por competência, desde o início</div></div></div>`, "gui",
+  return telaComFiltro(`<div class="top"><div><h1>Guias</h1><div class="meta">Calendário de tributos e todas as guias por competência</div></div></div>${blocoCalendario()}<div class="sec-t"><h2>Histórico de guias</h2></div>`, "gui",
     { periodos: competencias(guias), deps: [{ v: "", t: "Todas" }, { v: "fiscal", t: "Fiscal (DAS)" }, { v: "pessoal", t: "Pessoal (INSS/FGTS)" }] },
     () => {
-      const l = filtrar("gui", guias, depGuia).map(g => ({ ...g, sub: g.rotulo + (g.valor != null ? " · " + brl(g.valor) : "") + (g.venc ? " · vence " + g.venc : "") + (guiaPaga(g) ? " · paga" : informado(g) ? " · pagamento informado" : "") }));
-      return l.length ? porMes(l).map(gr => `<div class="grupo">${esc(nomeMes(gr.comp))}</div><ul class="list">${gr.itens.map(f => item(f, f.linha ? `<button class="btn btn-line btn-sm" data-copiar="${esc(f.linha)}">Copiar código</button>` : "")).join("")}</ul>`).join("") : `<div class="vazio">Nenhuma guia com esse filtro.</div>`;
+      const l = filtrar("gui", guias, depGuia).map(g => ({ ...g, sub: g.rotulo + (g.valor != null ? " · " + brl(g.valor) : "") + (g.venc ? " · vence " + g.venc : "") + (guiaPaga(g) ? " · paga" : statusGuia(g) === "venc" ? " · vencida" : " · em aberto") }));
+      return l.length ? porMes(l).map(gr => `<div class="grupo">${esc(nomeMes(gr.comp))}</div><ul class="list">${gr.itens.map(f => item(f, `<button class="btn btn-line btn-sm" data-guia="${esc(f.id)}">Detalhes</button>`)).join("")}</ul>`).join("") : `<div class="vazio">Nenhuma guia com esse filtro.</div>`;
     }, `<p class="note">Valor e vencimento são lidos da própria guia. Na dúvida, vale o que está no PDF.</p>`);
 }
 function telaDeclaracoes() {
@@ -538,13 +662,31 @@ function telaHonorarios() {
   </ul>
   ${A && !A.erro && (A.honorarios || []).filter(b => b.comp !== compAtual()).length ? `<div class="grupo">Boletos anteriores</div><ul class="list">${A.honorarios.filter(b => b.comp !== compAtual()).map(f => item(f)).join("")}</ul>` : ""}</div>`;
 }
+// seletor de mês e ano do envio (grade com os 12 meses, até o fim do ano que vem)
+const compDe = (d) => String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear();
+let ENV_MES = null, ENV_ANO = null;
+function gradeMeses() {
+  const sel = ENV_MES || compDe(hoje), atual = compDe(hoje), max = hoje.getFullYear() + 1;
+  return `<div class="mp-h"><button type="button" data-mp-ano="-1" aria-label="Ano anterior">‹</button><b>${ENV_ANO}</b><button type="button" data-mp-ano="1" aria-label="Próximo ano" ${ENV_ANO >= max ? "disabled" : ""}>›</button></div>
+    <div class="mp-g">${MESES.map((n, i) => { const c = String(i + 1).padStart(2, "0") + "-" + ENV_ANO; return `<button type="button" data-mp-mes="${c}" class="${c === sel ? "sel" : ""} ${c === atual ? "hoje" : ""}">${cap(n.slice(0, 3))}</button>`; }).join("")}</div>`;
+}
+function ligarSeletorMes() {
+  const btn = $("e-mes-btn"), pop = $("e-mes-pop"); if (!btn || !pop) return;
+  const pintar = () => { pop.innerHTML = gradeMeses();
+    pop.querySelectorAll("[data-mp-ano]").forEach(b => b.onclick = (ev) => { ev.stopPropagation(); ENV_ANO += Number(b.dataset.mpAno); pintar(); });
+    pop.querySelectorAll("[data-mp-mes]").forEach(b => b.onclick = () => { ENV_MES = b.dataset.mpMes; $("e-mes").value = ENV_MES; btn.querySelector("span").textContent = nomeMes(ENV_MES); pop.hidden = true; });
+  };
+  btn.onclick = (ev) => { ev.stopPropagation(); if (pop.hidden) { ENV_ANO = Number((ENV_MES || compDe(hoje)).slice(3)); pintar(); } pop.hidden = !pop.hidden; };
+  pop.onclick = (ev) => ev.stopPropagation();
+}
+document.addEventListener("click", () => { const pop = $("e-mes-pop"); if (pop) pop.hidden = true; });
 function telaEnviar() {
-  const meses = [0, 1, 2].map(i => { const d = new Date(hoje.getFullYear(), hoje.getMonth() - 1 - i, 1); return String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear(); });
+  const mesSel = ENV_MES || compDe(hoje);
   return `<div class="top"><div><h1>Enviar documentos</h1><div class="meta">O arquivo vai direto para a pasta da sua empresa no escritório</div></div></div>
   <div class="panel">
     <div style="padding:22px 22px 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:620px">
       <div class="field"><label>Tipo de documento</label><select id="e-tipo"><option value="extrato">Extrato bancário</option><option value="notas">Notas fiscais</option><option value="funcionario">Documento de funcionário</option><option value="outro">Outro</option></select></div>
-      <div class="field"><label>Mês de referência</label><select id="e-mes">${meses.map(m => `<option value="${m}">${esc(nomeMes(m))}</option>`).join("")}</select></div>
+      <div class="field"><label>Mês de referência</label><input type="hidden" id="e-mes" value="${mesSel}"><div class="mp"><button type="button" class="mp-btn" id="e-mes-btn"><span>${esc(nomeMes(mesSel))}</span><svg class="i"><use href="/assets/icones.svg#i-cal"/></svg></button><div class="mp-pop" id="e-mes-pop" hidden></div></div></div>
     </div>
     <label class="drop" id="drop"><input type="file" id="e-arq" multiple accept=".pdf,.ofx,.xml,.csv,.xls,.xlsx,.jpg,.jpeg,.png,.zip,.txt"><svg class="i"><use href="/assets/icones.svg#i-upload"/></svg><b>Arraste o arquivo aqui ou clique para escolher</b><small>PDF, OFX, XML, CSV, Excel, foto ou ZIP · até 15 MB por arquivo</small></label>
     <div id="e-msg" style="padding:0 22px 18px"></div>
@@ -558,6 +700,9 @@ function ligar() {
   document.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrir(b));
   const cs = document.querySelector("[data-comp-sel]"); if (cs) cs.onchange = () => escolherComp(cs.value);
   document.querySelectorAll("[data-paguei]").forEach(b => b.onclick = () => jaPaguei(b));
+  document.querySelectorAll("[data-cal-ano]").forEach(b => b.onclick = () => { CAL_ANO += Number(b.dataset.calAno); desenhar(); });
+  const bc = document.querySelector("[data-contestar]"); if (bc) bc.onclick = () => { $("ct-box").hidden = !$("ct-box").hidden; if (!$("ct-box").hidden) $("ct-texto").focus(); };
+  const be = document.querySelector("[data-ct-enviar]"); if (be) be.onclick = () => contestar(be);
   const hc = document.querySelector("[data-hist-cert]"); if (hc) hc.onclick = () => { verHistCert = !verHistCert; desenhar(); };
   const bar = document.querySelector("[data-filtro]");
   if (bar) {
@@ -567,9 +712,11 @@ function ligar() {
     bar.querySelectorAll("[data-dep]").forEach(b => b.onclick = () => { F[id].dep = b.dataset.dep; bar.querySelectorAll("[data-dep]").forEach(x => x.classList.toggle("on", x === b)); atualizar(); });
   }
   ligarLista();
+  ligarSeletorMes();
 }
 function ligarLista() {
   document.querySelectorAll("#lista [data-abrir]").forEach(b => b.onclick = () => abrir(b));
+  document.querySelectorAll("[data-guia]").forEach(b => b.onclick = () => { GUIA_ID = b.dataset.guia; tela = "guia"; desenhar(); scrollTo(0, 0); });
   document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = async () => {
     try { await navigator.clipboard.writeText(b.dataset.copiar.replace(/\s/g, "")); toast("Código copiado. É só colar no app do banco."); }
     catch (e) { prompt("Copie o código:", b.dataset.copiar.replace(/\s/g, "")); }
@@ -591,6 +738,7 @@ async function abrir(b) {
     const url = URL.createObjectURL(new Blob([bytes], { type: r.tipo }));
     const a = document.createElement("a"); a.href = url; a.download = r.nome; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
+    if (r.lido && R && !(R.lidos || {})[b.dataset.abrir]) { R.lidos = { ...(R.lidos || {}), [b.dataset.abrir]: r.lido }; if (tela === "guia") desenhar(); }
   } catch (e) { toast(e.message || "Não deu para abrir o arquivo agora."); }
   finally { b.disabled = false; b.textContent = t; }
 }

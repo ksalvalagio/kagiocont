@@ -278,10 +278,10 @@ function listaAtencao(emp) {
   });
   return out;
 }
-const ICONE_TIPO = { extrato: "i-bank", notas: "i-notes", funcionario: "i-payslip", pagamento: "i-coin", outro: "i-file" };
+const ICONE_TIPO = { extrato: "i-bank", notas: "i-notes", funcionario: "i-payslip", pagamento: "i-coin", contestacao: "i-alert", outro: "i-file" };
 function itemRecebido(r) {
   const quando = r.em ? new Date(r.em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-  return `<li><div class="fl"><div class="fi">${ic(ICONE_TIPO[r.tipo] || "i-file")}</div><div>${esc(r.nome)}<small>${esc(r.empresa || "")} · ${esc(quando)}${r.pasta ? " → " + esc(r.pasta) : ""}</small></div></div>
+  return `<li><div class="fl"><div class="fi">${ic(ICONE_TIPO[r.tipo] || "i-file")}</div><div>${esc(r.nome)}<small>${esc(r.empresa || "")} · ${esc(quando)}${r.pasta ? " → " + esc(r.pasta) : ""}</small>${r.obs ? `<small style="display:block;color:var(--ink);white-space:pre-wrap;margin-top:4px">“${esc(r.obs)}”</small>` : ""}</div></div>
     <div style="display:flex;gap:8px;align-items:center">${r.link ? `<a class="btn btn-line btn-sm" href="${esc(r.link)}" target="_blank" rel="noopener">Abrir</a>` : ""}${r.visto ? `<span class="tag t-gray">visto</span>` : `<button class="btn btn-line btn-sm" data-visto="${r.id}">Marcar visto</button>`}</div></li>`;
 }
 
@@ -572,7 +572,7 @@ async function sincronizarPortal() {
     try {
       const ref = doc(db, "portal", email);
       const atual = await getDoc(ref);
-      const { atualizadoEm, informados, ...semData } = atual.exists() ? atual.data() : {};
+      const { atualizadoEm, informados, lidos, ...semData } = atual.exists() ? atual.data() : {};
       if (atual.exists() && estavel(semData) === j) { ultimoResumo.set(email, j); continue; }
       await setDoc(ref, { ...r, atualizadoEm: new Date().toISOString() }, { merge: true });
       ultimoResumo.set(email, j);

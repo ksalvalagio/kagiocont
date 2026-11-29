@@ -68,7 +68,11 @@
   .dd-op.sel{background:var(--navy);color:#fff;font-weight:700}
   .mp-btn .dd-seta{fill:none;stroke:currentColor;stroke-width:2}
   .mp-btn.sm{width:auto;gap:10px;padding:7px 14px;border-radius:999px;font-size:.86rem;font-weight:600}
-  .rs-pop{margin:0 0 16px}
+  .sel-wrap{position:relative}
+  .rs-wrap{flex:none;margin-left:auto}
+  .rs-pop{position:absolute;right:0;top:100%;z-index:30;width:300px;margin-top:6px}
+  .pn-filtro{overflow:visible}
+  .pn-filtro .filtros{border-radius:18px 18px 0 0}
   .mp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
   .mp-h b{font-size:1rem}
   .mp-h button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:1.2rem;cursor:pointer;color:var(--ink)}
@@ -103,7 +107,9 @@
     .hello .sit{flex-direction:column;flex-wrap:nowrap}
     .hello .sit div{flex:none;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
     .hello .sit div b{margin-top:0;text-align:right}
-    .filtros input,.filtros select,.filtros .mp-btn.fp-btn{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
+    .filtros input,.filtros select,.filtros .sel-wrap{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
+    .rs-wrap{margin-left:0}
+    .rs-pop{right:auto;left:0}
   }
   .side .who button{background:none;border:0;color:var(--teal-mid);font:inherit;font-weight:700;padding:0;cursor:pointer;margin-top:6px}
   .vazio{padding:24px 22px;color:var(--ink-dimmer);font-size:.92rem}
@@ -136,8 +142,9 @@
   .filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--paper-2)}
   .filtros input,.filtros select{font:inherit;font-size:.88rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fff}
   .filtros input{flex:1;min-width:180px}
-  .filtros .fp-btn{flex:0 1 240px;width:auto;font-size:.88rem;padding:9px 12px}
-  .fp-pop{order:9;flex:1 1 100%}
+  .filtros .sel-wrap{flex:0 1 240px}
+  .filtros .fp-btn{width:100%;font-size:.88rem;padding:9px 12px}
+  .fp-pop{position:absolute;left:0;top:100%;z-index:30;width:300px;margin-top:6px}
   .fp-pop .pop-box{margin-top:0}
   .mp-g button:disabled{opacity:.35;cursor:default}
   .fp-todas{width:100%;justify-content:center;margin-top:10px}
@@ -449,7 +456,7 @@ function seletorComp(comp) {
 function blocoResumo(comp) {
   RS = RSC[comp] || (RSC._padrao && RSC._padrao.comp === comp ? RSC._padrao : null);
   const m = Number(comp.slice(0, 2)) - 1, a = comp.slice(3);
-  const cab = `<div class="resumo-h"><h2>Resumo de ${esc(MESES[m])}/${esc(a)}</h2>${seletorComp(comp)}</div>${popResumo(comp)}`;
+  const cab = `<div class="resumo-h"><h2>Resumo de ${esc(MESES[m])}/${esc(a)}</h2><div class="sel-wrap rs-wrap">${seletorComp(comp)}${popResumo(comp)}</div></div>`;
   if (!RS) return `<div class="resumo">${cab}<div class="carregando" style="padding:0">Montando o resumo do mês…</div></div>`;
   if (RS.erro || RS.faturamento == null) return `<div class="resumo">${cab}<div class="vazio" style="padding:0">Ainda não há declaração do Simples desta competência para montar o resumo.</div></div>`;
   const varAnt = RS.faturamentoAnterior ? (RS.faturamento - RS.faturamentoAnterior) / RS.faturamentoAnterior : null;
@@ -510,25 +517,25 @@ function seletorFiltro(id, periodos) {
   const anosP = [...new Set(periodos.map(p => p.v.slice(3)))].sort();
   if (!f.anoV) f.anoV = f.per ? f.per.slice(3) : (anosP[anosP.length - 1] || String(hoje.getFullYear()));
   const ano = f.anoV, minA = anosP[0] || ano, maxA = anosP[anosP.length - 1] || ano;
-  return `<button type="button" class="mp-btn fp-btn" data-fp><span>${f.per ? esc(nomeMes(f.per)) : "Competência: todas"}</span>${ic("i-cal")}</button>
+  return `<div class="sel-wrap"><button type="button" class="mp-btn fp-btn" data-fp><span>${f.per ? esc(nomeMes(f.per)) : "Competência: todas"}</span>${ic("i-cal")}</button>
     <div class="fp-pop" ${f.aberto ? "" : "hidden"}><div class="pop-box">
       ${gradeComp("fp", ano, f.per, disp, minA, maxA)}
       <button type="button" class="btn btn-line btn-sm fp-todas" data-fp-mes="">Todas as competências</button>
-    </div></div>`;
+    </div></div></div>`;
 }
 // filtro de texto (ex.: ano do Contábil) no mesmo estilo
 function seletorLista(id, periodos, rotuloPer) {
   const f = F[id];
   const ops = [{ v: "", t: rotuloPer === "Ano" ? "Todos os anos" : rotuloPer + ": todas" }, ...periodos];
   const atual = ops.find(o => o.v === f.per) || ops[0];
-  return `<button type="button" class="mp-btn fp-btn" data-fd><span>${f.per ? esc(atual.t) : esc(rotuloPer) + ": todos"}</span><svg class="i dd-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="fp-pop" ${f.aberto ? "" : "hidden"}><div class="pop-box dd-box">${ops.map(o => `<button type="button" class="dd-op ${o.v === f.per ? "sel" : ""}" data-fd-op="${esc(o.v)}">${esc(o.t)}</button>`).join("")}</div></div>`;
+  return `<div class="sel-wrap"><button type="button" class="mp-btn fp-btn" data-fd><span>${f.per ? esc(atual.t) : esc(rotuloPer) + ": todos"}</span><svg class="i dd-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="fp-pop" ${f.aberto ? "" : "hidden"}><div class="pop-box dd-box">${ops.map(o => `<button type="button" class="dd-op ${o.v === f.per ? "sel" : ""}" data-fd-op="${esc(o.v)}">${esc(o.t)}</button>`).join("")}</div></div></div>`;
 }
 function barraFiltro(id, { periodos = [], rotuloPer = "Competência", deps = null, busca = "Buscar pelo nome do arquivo" } = {}) {
   const f = F[id];
   return `<div class="filtros" data-filtro="${id}">
     <input type="search" data-f="q" placeholder="${esc(busca)}" value="${esc(f.q)}">
-    ${periodos.length && rotuloPer === "Competência" ? seletorFiltro(id, periodos) : periodos.length ? seletorLista(id, periodos, rotuloPer) : ""}
+    ${rotuloPer === "Competência" ? seletorFiltro(id, periodos) : seletorLista(id, periodos, rotuloPer)}
     ${deps ? `<div class="chips-f">${deps.map(d => `<button data-dep="${esc(d.v)}" class="${f.dep === d.v ? "on" : ""}">${esc(d.t)}</button>`).join("")}</div>` : ""}
   </div>`;
 }
@@ -542,7 +549,7 @@ const competencias = (arr) => [...new Set((arr || []).map(x => x.comp).filter(Bo
 const anos = (arr) => [...new Set((arr || []).map(anoDe).filter(Boolean))].sort().reverse().map(a => ({ v: a, t: a }));
 const telaComFiltro = (cab, id, opcoes, desenhaLista, nota = "") => {
   LISTA = desenhaLista;
-  return `${cab}<div class="panel">${A && !A.erro ? barraFiltro(id, opcoes) + `<div id="lista">${desenhaLista()}</div>` : estado()}</div>${nota}`;
+  return `${cab}<div class="panel pn-filtro">${A && !A.erro ? barraFiltro(id, opcoes) + `<div id="lista">${desenhaLista()}</div>` : estado()}</div>${nota}`;
 };
 const depGuia = (g) => /DAS|Simples/i.test(g.rotulo || "") ? "fiscal" : "pessoal";
 const depDecl = (d) => /PESSOAL/i.test(d.sub || "") ? "pessoal" : "fiscal";
@@ -723,6 +730,13 @@ function ligarSeletorMes() {
     });
   }
 }
+document.addEventListener("click", (ev) => {
+  if (ev.target.closest && ev.target.closest(".sel-wrap")) return;
+  let mudou = false;
+  if (RS_ABERTO) { RS_ABERTO = false; mudou = true; }
+  Object.values(F).forEach(f => { if (f.aberto) { f.aberto = false; mudou = true; } });
+  if (mudou) desenhar();
+});
 document.addEventListener("click", () => { ["e-mes-pop", "e-tipo-pop"].forEach(id => { const p = $(id); if (p) p.hidden = true; }); });
 function telaEnviar() {
   const mesSel = ENV_MES || compDe(hoje);

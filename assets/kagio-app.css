@@ -170,7 +170,7 @@ table.ctl{width:100%;border-collapse:collapse;font-size:.85rem;min-width:900px}
 /* cabeçalho da tabela: todas as colunas iguais e na mesma linha */
 table.ctl{table-layout:fixed;min-width:1060px}
 .app .ctl th{white-space:nowrap;vertical-align:middle;text-transform:none;letter-spacing:0;font-size:.76rem;font-weight:700;color:var(--ink);padding:14px 2px}
-.app .ctl th:first-child{width:220px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim)}
+.app .ctl th:first-child{width:220px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);padding-left:22px}
 .ctl th small,.app .ctl th small{font-size:.72rem;margin-top:3px}
 .app .panel-h .btn-sm{padding:4px 12px;font-size:.74rem;line-height:1.4}
 

@@ -25,6 +25,28 @@
   .entrada .rodape{margin-top:22px;font-size:.85rem}
   .entrada .rodape a{color:var(--teal-deep);text-decoration:none;font-weight:600}
   /* área */
+  .side .mob-mais,.side a .tc{display:none}
+  @media(max-width:979px){
+    .side{position:fixed;left:0;right:0;bottom:0;z-index:62;overflow:visible;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;align-items:stretch;justify-content:space-around;border-top:1px solid rgba(238,241,242,.1);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+    .side a,.app .side a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:7px 2px;font-size:.7rem;line-height:1.2;justify-content:center;text-align:center;white-space:nowrap}
+    .side a svg{width:21px;height:21px}
+    .side a[data-c=dec],.side a[data-c=fol],.side a[data-c=con],.side a[data-c=emp],.side a[data-c=rel]{display:none}
+    .side .mob-mais{display:flex}
+    .side a .tl{display:none}.side a .tc{display:inline}
+    .main{padding-bottom:110px}
+    .wa-float{bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+    .mais-sheet{position:fixed;inset:0;z-index:61}
+    .mais-fundo{position:absolute;inset:0;background:rgba(17,24,39,.45)}
+    .mais-box{position:absolute;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:20px 20px 0 0;padding:12px 10px 6px;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+    .mais-box a{display:flex;gap:14px;align-items:center;padding:13px 14px;border-radius:12px;font-weight:600;font-size:.98rem;color:var(--ink);text-decoration:none;cursor:pointer}
+    .mais-box a svg{width:22px;height:22px;color:var(--ink-dim)}
+    .mais-box a.on{background:var(--paper-2)}
+    .mais-who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:12px 14px 8px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-dim)}
+    .mais-who b{display:block;color:var(--ink);font-size:.86rem}
+    .mais-who small{display:block}
+    .mais-who button{background:none;border:1px solid var(--line-2);border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+  }
+  @media(min-width:980px){.mais-sheet{display:none !important}}
   .side .who button{background:none;border:0;color:var(--teal-mid);font:inherit;font-weight:700;padding:0;cursor:pointer;margin-top:6px}
   .vazio{padding:24px 22px;color:var(--ink-dimmer);font-size:.92rem}
   .carregando{padding:20px 22px;color:var(--ink-dimmer);font-size:.9rem}
@@ -100,13 +122,25 @@
     <a data-c="dec"><svg class="i"><use href="/assets/icones.svg#i-file"/></svg>Declarações</a>
     <a data-c="fol"><svg class="i"><use href="/assets/icones.svg#i-users"/></svg>Folha e pró-labore</a>
     <a data-c="con"><svg class="i"><use href="/assets/icones.svg#i-ledger"/></svg>Contábil</a>
-    <a data-c="env"><svg class="i"><use href="/assets/icones.svg#i-upload"/></svg>Enviar documentos</a>
+    <a data-c="env"><svg class="i"><use href="/assets/icones.svg#i-upload"/></svg><span class="tl">Enviar documentos</span><span class="tc">Enviar</span></a>
     <a data-c="emp"><svg class="i"><use href="/assets/icones.svg#i-build"/></svg>Minha empresa</a>
     <a data-c="rel"><svg class="i"><use href="/assets/icones.svg#i-chart"/></svg>Relatórios</a>
     <a data-c="hon"><svg class="i"><use href="/assets/icones.svg#i-coin"/></svg>Honorários</a>
+    <a class="mob-mais" id="b-mais"><svg class="i"><use href="/assets/icones.svg#i-mais"/></svg>Mais</a>
     <div class="who"><b id="who-emp"></b><span id="who-email"></span><br><button id="btn-sair" type="button">Sair</button></div>
   </aside>
   <main class="main" id="tela"></main>
+</div>
+<div class="mais-sheet" id="mais-sheet" hidden>
+  <div class="mais-fundo" id="mais-fundo"></div>
+  <div class="mais-box">
+    <a data-c="dec"><svg class="i"><use href="/assets/icones.svg#i-file"/></svg>Declarações</a>
+    <a data-c="fol"><svg class="i"><use href="/assets/icones.svg#i-users"/></svg>Folha e pró-labore</a>
+    <a data-c="con"><svg class="i"><use href="/assets/icones.svg#i-ledger"/></svg>Contábil</a>
+    <a data-c="emp"><svg class="i"><use href="/assets/icones.svg#i-build"/></svg>Minha empresa</a>
+    <a data-c="rel"><svg class="i"><use href="/assets/icones.svg#i-chart"/></svg>Relatórios</a>
+    <div class="mais-who"><span><b id="who-emp2"></b><small id="who-email2"></small></span><button type="button" id="btn-sair2">Sair</button></div>
+  </div>
 </div>
 <a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="Falar com a Kagio no WhatsApp" hidden>
   <span class="bubble">Fale com a gente no WhatsApp</span>
@@ -174,6 +208,7 @@ if (!CONFIGURADO) {
     } finally { $("btn-link").disabled = false; }
   });
   $("btn-sair").addEventListener("click", () => signOut(auth));
+  $("btn-sair2").addEventListener("click", () => signOut(auth));
   onAuthStateChanged(auth, aoEntrar);
 }
 async function entrarComLink(email) {
@@ -204,11 +239,13 @@ function aoEntrar(u) {
   // a última lista de documentos fica guardada neste aparelho: aparece na hora e é atualizada em seguida
   try { const g = JSON.parse(localStorage.getItem("kagio-cont-arq-" + email) || "null"); if (g && g.guias) { A = g; A.velho = true; } } catch (e) {}
   $("who-email").textContent = email;
+  $("who-email2").textContent = email;
   $("tela").innerHTML = `<div class="carregando">Carregando…</div>`;
   pararResumo = onSnapshot(doc(db, "portal", email), (s) => {
     if (!s.exists() || s.data().ativo === false) return semCadastro(email, s.exists());
     R = s.data();
     $("who-emp").textContent = R.empresa || "";
+    $("who-emp2").textContent = R.empresa || "";
     desenhar();
     if ((!A || A.velho) && !carregandoArq) carregarArquivos();
   }, () => semCadastro(email));
@@ -288,11 +325,15 @@ async function buscarValores() {
     desenhar();
   } catch (e) { console.error("valores", e); (A.guias || []).forEach(g => { if (faltam.includes(g.id)) g.semValor = true; }); desenhar(); }
 }
-document.querySelectorAll("[data-c]").forEach(a => a.addEventListener("click", () => { tela = a.dataset.c; desenhar(); scrollTo(0, 0); }));
+document.querySelectorAll("[data-c]").forEach(a => a.addEventListener("click", () => { tela = a.dataset.c; $("mais-sheet").hidden = true; desenhar(); scrollTo(0, 0); }));
+const NO_MAIS = ["dec", "fol", "con", "emp", "rel"];
+$("b-mais").addEventListener("click", () => { $("mais-sheet").hidden = !$("mais-sheet").hidden; });
+$("mais-fundo").addEventListener("click", () => { $("mais-sheet").hidden = true; });
 
 function desenhar() {
   if (!R) return;
   document.querySelectorAll("[data-c]").forEach(a => a.classList.toggle("on", a.dataset.c === tela));
+  $("b-mais").classList.toggle("on", NO_MAIS.includes(tela));
   const t = { ini: telaInicio, gui: telaGuias, dec: telaDeclaracoes, fol: telaFolha, con: telaContabil, env: telaEnviar, emp: telaEmpresa, rel: telaRelatorios, hon: telaHonorarios }[tela] || telaInicio;
   $("tela").innerHTML = t();
   ligar();
